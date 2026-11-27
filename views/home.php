@@ -70,7 +70,7 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
               <span><b><?= (int)$c['n'] ?></b> in stock</span>
               <?php if ($c['n']): ?><span>From <b><?= naira($c['from']) ?></b></span><?php endif; ?>
             </div>
-            <a class="btn btn-light btn-lg" href="/cars?category=<?= urlencode($key) ?>"><?= $c['n'] ? 'View all ' . strtolower($label) : 'Ask us to source one' ?></a>
+            <a class="btn btn-light btn-lg" href="/cars?category=<?= urlencode($key) ?>"><?= $c['n'] ? 'View all ' . ($key === 'Luxury' ? 'luxury cars' : ($key === 'Commercial' ? 'commercial vehicles' : $label)) : 'Ask us to source one' ?></a>
           </div>
           <?php if (!empty($c['cars'])): ?>
             <ul class="slide-cars">
