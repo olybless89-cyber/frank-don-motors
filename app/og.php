@@ -40,8 +40,9 @@ function og_gradient($im, string $hex, int $a0, int $a1, bool $horizontal = fals
     $to ??= $horizontal ? OG_W : OG_H;
     for ($i = $from; $i < $to; $i++) {
         $t = ($i - $from) / max(1, $to - $from - 1);
+        $t = $t * $t * (3 - 2 * $t);
         $c = og_col($im, $hex, (int)round($a0 + ($a1 - $a0) * $t));
-        $horizontal ? imageline($im, $i, 0, $i, OG_H, $c) : imageline($im, 0, $i, OG_W, $i, $c);
+        $horizontal ? imagefilledrectangle($im, $i, 0, $i, OG_H - 1, $c) : imagefilledrectangle($im, 0, $i, OG_W - 1, $i, $c);
     }
 }
 
@@ -99,7 +100,7 @@ function og_logo($im, int $x, int $y, int $w = 300): void {
 
 function og_canvas() {
     $im = imagecreatetruecolor(OG_W, OG_H);
-    imagealphablending($im, true); imageantialias($im, true);
+    imagealphablending($im, true);
     imagefill($im, 0, 0, og_col($im, '#0A3829'));
     return $im;
 }
@@ -118,11 +119,12 @@ function og_send(string $jpg): never {
 
 /** Site-wide share image: showroom photo, brand gradient, logo and headline. */
 function og_default(): never {
-    $cache = og_cache_dir() . '/default-v3.jpg';
+    $cache = og_cache_dir() . '/default-v5.jpg';
     if (is_file($cache)) og_send(file_get_contents($cache));
     $im = og_canvas();
     if ($bg = og_load(setting('hero'))) { og_cover($im, $bg, .6); imagedestroy($bg); }
-    og_gradient($im, '#0A3829', 8, 127, true, 0, 900);
+    imagefilledrectangle($im, 0, 0, 599, OG_H - 1, og_col($im, '#0A3829', 12));
+    og_gradient($im, '#0A3829', 12, 127, true, 600, OG_W);
     og_gradient($im, '#0A3829', 127, 40, false, 380, OG_H);
     og_logo($im, 72, 64, 340);
     $y = 300;
@@ -134,7 +136,7 @@ function og_default(): never {
 
 /** Per-car share image: car photo, name, plate-style price, key specs. */
 function og_car(array $car): never {
-    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v3');
+    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v4');
     $cache = og_cache_dir() . "/car-{$car['id']}-$key.jpg";
     if (is_file($cache)) og_send(file_get_contents($cache));
     $im = og_canvas();
