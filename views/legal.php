@@ -1,6 +1,6 @@
-<?php $title = ($kind === 'privacy' ? 'Privacy Policy' : 'Terms of Service') . ' | FDGLM'; ?>
+<?php $title = ($kind === 'privacy' ? 'Privacy Policy' : 'Terms of Service') . ' | Fran Don Global Links Motors Ltd'; ?>
 <section class="page-head"><div class="wrap"><h1><?= $kind === 'privacy' ? 'Privacy Policy' : 'Terms of Service' ?></h1></div></section>
-<section class="section"><div class="wrap prose">
+<section class="section tight"><div class="wrap prose">
 <?php if ($kind === 'privacy'): ?>
   <p>Fran Don Global Links Motors Ltd ("FDGLM") respects your privacy. This policy explains what we collect when you use this website.</p>
   <h3>Information we collect</h3><p>When you send an enquiry, book an inspection or submit a sell/swap request, we collect the details you provide, such as your name, phone number, email address and message.</p>

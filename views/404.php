@@ -1,2 +1,2 @@
 <?php $title = 'Page not found | FDGLM'; ?>
-<section class="section"><div class="wrap empty"><div>🚧</div><h3>Page not found</h3><p>This car may have been sold or the link is incorrect.</p><a href="/cars" class="btn btn-gold">Browse Cars</a></div></section>
+<section class="section"><div class="wrap empty"><?= icon('car', 44) ?><h3>We couldn't find that page</h3><p>The car may have been sold, or the link may be wrong. Have a look at what's in stock now.</p><a href="/cars" class="btn btn-primary">See cars for sale</a></div></section>

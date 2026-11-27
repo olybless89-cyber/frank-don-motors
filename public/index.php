@@ -12,11 +12,12 @@ if (str_starts_with($path, '/admin')) { require ROOT . '/app/admin.php'; exit; }
 
 switch (true) {
     case $path === '/':
-        $featured = attach_cover(db_all("SELECT * FROM cars WHERE featured = 1 AND status <> 'hidden' ORDER BY id DESC LIMIT 8"));
+        $featured = attach_cover(db_all("SELECT * FROM cars WHERE status <> 'hidden' ORDER BY CASE WHEN status = 'sold' THEN 1 ELSE 0 END, featured DESC, id DESC LIMIT 8"));
+        $stockCount = (int)db_val("SELECT COUNT(*) FROM cars WHERE status = 'available'");
         $counts = [];
         foreach (db_all("SELECT category, COUNT(*) AS n FROM cars WHERE status <> 'hidden' GROUP BY category") as $r) $counts[$r['category']] = (int)$r['n'];
         $testimonials = db_all('SELECT * FROM testimonials ORDER BY sort, id');
-        view('home', compact('featured', 'counts', 'testimonials') + ['brands' => brands()]);
+        view('home', compact('featured', 'counts', 'testimonials', 'stockCount') + ['brands' => brands()]);
         break;
 
     case $path === '/cars':

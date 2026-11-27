@@ -2,6 +2,7 @@
   const KEY = 'fdglm_saved';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
   const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+  const HEART = '<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
 
   function syncSaved() {
@@ -10,8 +11,8 @@
     document.querySelectorAll('[data-save]').forEach(b => {
       const on = s.includes(b.dataset.save);
       b.classList.toggle('saved', on);
-      if (b.hasAttribute('data-save-label')) b.textContent = on ? '♥ Saved' : '♡ Save';
-      else b.textContent = on ? '♥' : '♡';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (b.hasAttribute('data-save-label')) b.innerHTML = HEART + (on ? 'Saved' : 'Save');
     });
   }
   document.addEventListener('click', (e) => {
@@ -24,6 +25,14 @@
     if (document.querySelector('[data-saved-list]') && !s.includes(id)) b.closest('.card')?.remove(), emptyCheck();
   });
   syncSaved();
+
+  // transparent header over the home hero turns solid on scroll
+  const hdr = document.querySelector('[data-header]');
+  if (hdr && document.body.classList.contains('is-home')) {
+    const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 40 || document.body.classList.contains('nav-open'));
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    document.querySelector('.menu-btn')?.addEventListener('click', () => setTimeout(onScroll, 0));
+  }
 
   // saved page
   const list = document.querySelector('[data-saved-list]');
@@ -80,7 +89,7 @@
   document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
     const data = { title: b.dataset.title, url: location.href };
     if (navigator.share) { try { await navigator.share(data); } catch {} }
-    else { try { await navigator.clipboard.writeText(location.href); b.textContent = '✓ Link copied'; } catch {} }
+    else { try { await navigator.clipboard.writeText(location.href); b.lastChild.textContent = 'Link copied'; } catch {} }
   }));
 
   // contact tabs

@@ -1,4 +1,4 @@
-<div class="a-head"><h1>Dashboard</h1><a href="/admin/cars/new" class="btn btn-gold">➕ Add Car</a></div>
+<div class="a-head"><h1>Dashboard</h1><a href="/admin/cars/new" class="btn btn-gold">Add a car</a></div>
 <div class="a-stats">
   <div><small>Cars listed</small><strong><?= $stats['cars'] ?></strong></div>
   <div><small>Available</small><strong><?= $stats['available'] ?></strong></div>

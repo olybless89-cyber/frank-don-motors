@@ -1,6 +1,6 @@
 <?php $c = $car ?? ['title' => '', 'brand' => '', 'year' => date('Y'), 'price' => '', 'condition' => 'Foreign-Used', 'category' => 'Sedan', 'fuel' => 'Petrol',
   'transmission' => 'Automatic', 'mileage' => '', 'engine' => '', 'color' => '', 'location' => setting('showroom'), 'description' => '', 'badge' => '', 'featured' => 0, 'status' => 'available']; ?>
-<div class="a-head"><h1><?= $car ? 'Edit Car' : 'Add Car' ?></h1><?php if ($car): ?><a href="/cars/<?= e($car['slug']) ?>" target="_blank" class="btn btn-outline">View on site ↗</a><?php endif; ?></div>
+<div class="a-head"><h1><?= $car ? 'Edit Car' : 'Add Car' ?></h1><?php if ($car): ?><a href="/cars/<?= e($car['slug']) ?>" target="_blank" class="btn btn-outline">View on site</a><?php endif; ?></div>
 <form method="post" enctype="multipart/form-data" class="form a-form">
   <?= csrf_field() ?>
   <div class="panel">

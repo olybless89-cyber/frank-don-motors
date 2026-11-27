@@ -9,7 +9,7 @@
       <div><b><?= e($r['name']) ?></b> <span class="tag tag-sm"><?= e($r['type']) ?></span> <span class="status s-<?= e($r['status']) ?>"><?= e($r['status']) ?></span>
         <br><small class="muted"><?= e(substr((string)$r['created_at'], 0, 16)) ?><?= $r['preferred_date'] ? ' · Preferred: ' . e($r['preferred_date']) : '' ?></small></div>
       <div class="nowrap">
-        <a class="btn btn-outline btn-sm" href="tel:<?= e($r['phone']) ?>">📞 <?= e($r['phone']) ?></a>
+        <a class="btn btn-outline btn-sm" href="tel:<?= e($r['phone']) ?>"><?= icon('phone',15) ?><?= e($r['phone']) ?></a>
         <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/<?= e($wa) ?>">WhatsApp</a>
         <?php if ($r['email']): ?><a class="btn btn-outline btn-sm" href="mailto:<?= e($r['email']) ?>">Email</a><?php endif; ?>
       </div>

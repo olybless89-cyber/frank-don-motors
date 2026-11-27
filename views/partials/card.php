@@ -1,22 +1,27 @@
-<?php /** @var array $car */ ?>
+<?php /** @var array $car */
+$n = count($car['images'] ?? []); ?>
 <article class="card<?= $car['status'] === 'sold' ? ' is-sold' : '' ?>">
-  <a href="/cars/<?= e($car['slug']) ?>" class="card-media">
-    <img src="<?= e($car['cover']) ?>" alt="<?= e($car['title']) ?>" loading="lazy">
+  <div class="card-media">
+    <img src="<?= e($car['cover']) ?>" alt="<?= e($car['title']) ?>" loading="lazy" decoding="async">
     <div class="card-tags">
       <?php if ($car['status'] === 'sold'): ?><span class="tag tag-dark">Sold</span>
       <?php elseif ($car['status'] === 'reserved'): ?><span class="tag tag-dark">Reserved</span>
-      <?php elseif ($car['badge']): ?><span class="tag tag-red"><?= e($car['badge']) ?></span><?php endif; ?>
+      <?php elseif ($car['badge']): ?><span class="tag tag-deal"><?= e($car['badge']) ?></span><?php endif; ?>
       <span class="tag"><?= e($car['condition']) ?></span>
     </div>
-    <?php if (count($car['images'] ?? []) > 1): ?><span class="photo-count">📷 <?= count($car['images']) ?></span><?php endif; ?>
-  </a>
-  <button class="save-btn" data-save="<?= (int)$car['id'] ?>" aria-label="Save car">♡</button>
+    <?php if ($n > 1): ?><span class="photo-count"><?= icon('camera', 14) ?><?= $n ?> photos</span><?php endif; ?>
+  </div>
+  <button class="save-btn" data-save="<?= (int)$car['id'] ?>" aria-label="Save <?= e($car['title']) ?>"><?= icon('heart', 18) ?></button>
   <div class="card-body">
     <h3><a href="/cars/<?= e($car['slug']) ?>"><?= e($car['title']) ?></a></h3>
-    <div class="price"><?= naira($car['price']) ?></div>
-    <ul class="specs">
-      <li>📅 <?= e($car['year']) ?></li><li>⛽ <?= e($car['fuel']) ?></li><li>⚙️ <?= e($car['transmission']) ?></li><li>🛣️ <?= e($car['mileage']) ?></li>
-    </ul>
-    <a href="/cars/<?= e($car['slug']) ?>" class="btn btn-outline btn-block">View Details</a>
+    <div class="card-meta">
+      <span><?= icon('calendar', 15) ?><?= e($car['year']) ?></span>
+      <span><?= icon('road', 15) ?><?= e($car['mileage']) ?></span>
+      <span><?= icon('gear', 15) ?><?= e($car['transmission']) ?></span>
+    </div>
+    <div class="card-foot">
+      <span class="plate"><b><?= naira($car['price']) ?></b></span>
+      <small><?= e($car['fuel']) ?></small>
+    </div>
   </div>
 </article>
