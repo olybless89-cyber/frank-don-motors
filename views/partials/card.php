@@ -1,8 +1,9 @@
 <?php /** @var array $car */
-$n = count($car['images'] ?? []); ?>
+$n = count($car['images'] ?? []);
+$GLOBALS['card_i'] = ($GLOBALS['card_i'] ?? 0) + 1; $lazy = $GLOBALS['card_i'] > 4 ? ' loading="lazy"' : ' fetchpriority="high"'; ?>
 <article class="card<?= $car['status'] === 'sold' ? ' is-sold' : '' ?>">
   <div class="card-media">
-    <img src="<?= e($car['cover']) ?>" alt="<?= e($car['title']) ?>" loading="lazy" decoding="async">
+    <img src="<?= e($car['cover']) ?>" alt="<?= e($car['title']) ?>"<?= $lazy ?> decoding="async">
     <div class="card-tags">
       <?php if ($car['status'] === 'sold'): ?><span class="tag tag-dark">Sold</span>
       <?php elseif ($car['status'] === 'reserved'): ?><span class="tag tag-dark">Reserved</span>

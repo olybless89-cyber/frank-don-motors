@@ -10,7 +10,7 @@ $heading = !empty($f['category']) ? (CATEGORIES[$f['category']] ?? 'Cars') . ' f
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>/<span>Cars</span></nav>
     <h1><?= e($heading) ?></h1>
-    <p>Inspected foreign-used and brand new vehicles at our Lekki showroom. Prices include what's listed in each description; ask us about delivery to your state.</p>
+    <p>Every car listed here is at our Lekki showroom, inspected and ready to view. Ask us about delivery to your state.</p>
   </div>
 </section>
 <section class="section tight">

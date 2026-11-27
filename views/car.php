@@ -21,7 +21,7 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
     <div class="detail">
       <div>
         <div class="gallery" data-gallery='<?= e(json_encode($srcs)) ?>'>
-          <div class="gallery-main">
+          <div class="gallery-main" style="--bg:url('<?= e($srcs[0]) ?>')">
             <img src="<?= e($srcs[0]) ?>" alt="<?= e($car['title']) ?>" data-main>
             <?php if (count($srcs) > 1): ?>
               <button class="g-nav g-prev" data-prev aria-label="Previous photo"><?= icon('left', 22) ?></button><button class="g-nav g-next" data-next aria-label="Next photo"><?= icon('right', 22) ?></button>
@@ -30,7 +30,7 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
             <button class="g-zoom" data-zoom aria-label="View photos full screen"><?= icon('expand', 17) ?></button>
           </div>
           <?php if (count($srcs) > 1): ?>
-            <div class="thumbs"><?php foreach ($srcs as $i => $s): ?><button data-thumb="<?= $i ?>" class="<?= $i ? '' : 'active' ?>" aria-label="Photo <?= $i + 1 ?>"><img src="<?= e($s) ?>" alt="" loading="lazy"></button><?php endforeach; ?></div>
+            <div class="thumbs"><?php foreach ($srcs as $i => $s): ?><button data-thumb="<?= $i ?>" class="<?= $i ? '' : 'active' ?>" aria-label="Photo <?= $i + 1 ?>"><img src="<?= e($s) ?>" alt=""></button><?php endforeach; ?></div>
           <?php endif; ?>
         </div>
 

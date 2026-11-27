@@ -50,7 +50,7 @@
     const main = g.querySelector('[data-main]'), idx = g.querySelector('[data-idx]');
     const lb = document.querySelector('[data-lightbox]'), lbImg = lb.querySelector('[data-lb-img]');
     const show = (n) => {
-      i = (n + imgs.length) % imgs.length; main.src = imgs[i]; idx.textContent = i + 1; lbImg.src = imgs[i];
+      i = (n + imgs.length) % imgs.length; main.src = imgs[i]; main.parentElement.style.setProperty('--bg', `url('${imgs[i]}')`); idx.textContent = i + 1; lbImg.src = imgs[i];
       g.querySelectorAll('[data-thumb]').forEach(t => t.classList.toggle('active', +t.dataset.thumb === i));
     };
     g.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));

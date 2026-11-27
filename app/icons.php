@@ -50,5 +50,5 @@ function silhouette(string $cat): string {
         'Luxury' => 'M6 46h10m48 0h30M20 46a7 7 0 1 0 14 0 7 7 0 1 0-14 0m46 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0M6 46v-6l12-5 18-10h26l20 10 14 3v8h-4M34 46h32M36 25l-6 10h56',
         'Commercial' => 'M8 46h8m48 0h26M20 46a7 7 0 1 0 14 0 7 7 0 1 0-14 0m46 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0M8 46V30h40V18h26l12 12 6 3v13h-4M34 46h32M48 30h44M60 18v12',
     ];
-    return '<svg class="silhouette" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . ($paths[$cat] ?? $paths['Sedan']) . '"/></svg>';
+    return '<svg class="silhouette" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . ($paths[$cat] ?? $paths['Sedan']) . '"/></svg>';
 }
