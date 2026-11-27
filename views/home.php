@@ -46,24 +46,48 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
   </div>
 </section>
 
-<section class="section bg-porcelain">
+<section class="section body-section" aria-roledescription="carousel" aria-label="Shop by body type">
   <div class="wrap">
     <div class="head">
       <div><h2>Shop by body type</h2><p>From everyday sedans to full-size luxury, every body type is in stock and ready to view in Lekki.</p></div>
+      <div class="slider-nav">
+        <button class="slider-btn" data-slide-prev aria-label="Previous body type"><?= icon('left', 22) ?></button>
+        <button class="slider-btn" data-slide-next aria-label="Next body type"><?= icon('right', 22) ?></button>
+      </div>
     </div>
-    <div class="bodies">
-      <?php foreach (CATEGORIES as $key => $label): $c = $cats[$key] ?? ['n' => 0, 'from' => 0, 'img' => null]; ?>
-        <a class="body-tile<?= $c['n'] ? '' : ' is-empty' ?>" href="/cars?category=<?= urlencode($key) ?>">
-          <?php if ($c['img']): ?><img src="<?= e($c['img']) ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
-          <span class="body-count"><?= $c['n'] ?> in stock</span>
-          <span class="body-info">
-            <strong><?= $label ?></strong>
-            <small><?= e($typeCopy[$key]) ?></small>
-            <?php if ($c['n']): ?><span class="body-from">From <b><?= naira($c['from']) ?></b></span><?php else: ?><span class="body-from">Ask us to source one</span><?php endif; ?>
-          </span>
-          <span class="body-go" aria-hidden="true"><?= icon('right', 20) ?></span>
-        </a>
+  </div>
+  <div class="slider" data-slider>
+    <div class="slider-track" data-track tabindex="0">
+      <?php $i = 0; foreach (CATEGORIES as $key => $label): $c = $cats[$key] ?? ['n' => 0, 'from' => 0, 'img' => null, 'cars' => []]; $i++; ?>
+        <article class="slide<?= $i === 1 ? ' is-active' : '' ?>" data-slide aria-roledescription="slide" aria-label="<?= $i ?> of <?= count(CATEGORIES) ?>: <?= $label ?>">
+          <?php if ($c['img']): ?><img class="slide-bg" src="<?= e($c['img']) ?>" alt="" <?= $i > 1 ? 'loading="lazy"' : '' ?> decoding="async"><?php endif; ?>
+          <div class="slide-shade"></div>
+          <div class="slide-body">
+            <span class="slide-index"><?= str_pad((string)$i, 2, '0', STR_PAD_LEFT) ?> / <?= str_pad((string)count(CATEGORIES), 2, '0', STR_PAD_LEFT) ?></span>
+            <h3><?= $label ?></h3>
+            <p><?= e($typeCopy[$key]) ?></p>
+            <div class="slide-meta">
+              <span><b><?= (int)$c['n'] ?></b> in stock</span>
+              <?php if ($c['n']): ?><span>From <b><?= naira($c['from']) ?></b></span><?php endif; ?>
+            </div>
+            <a class="btn btn-light btn-lg" href="/cars?category=<?= urlencode($key) ?>"><?= $c['n'] ? 'View all ' . strtolower($label) : 'Ask us to source one' ?></a>
+          </div>
+          <?php if (!empty($c['cars'])): ?>
+            <ul class="slide-cars">
+              <?php foreach ($c['cars'] as $car): ?>
+                <li><a href="/cars/<?= e($car['slug']) ?>"><span><?= e($car['title']) ?></span><b><?= naira($car['price']) ?></b></a></li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+        </article>
       <?php endforeach; ?>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="slider-progress" data-progress>
+      <?php $i = 0; foreach (CATEGORIES as $key => $label): ?>
+        <button data-dot="<?= $i ?>" class="<?= $i === 0 ? 'is-active' : '' ?>" aria-label="Show <?= $label ?>"><span class="dot-label"><?= $label ?></span><span class="dot-bar"><i></i></span></button>
+      <?php $i++; endforeach; ?>
     </div>
   </div>
 </section>

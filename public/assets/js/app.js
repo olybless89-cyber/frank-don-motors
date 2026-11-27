@@ -72,6 +72,53 @@
     if (imgs.length < 2) lb.querySelectorAll('.g-nav').forEach(b => b.hidden = true);
   }
 
+  // body-type slider: snap scroll + autoplay with progress, pause on hover/focus/touch
+  const slider = document.querySelector('[data-slider]');
+  if (slider) {
+    const section = slider.closest('section'), track = slider.querySelector('[data-track]');
+    const slides = [...track.querySelectorAll('[data-slide]')], dots = [...section.querySelectorAll('[data-dot]')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR = 6000; let idx = 0, timer = null, paused = false;
+    section.style.setProperty('--dur', DUR + 'ms');
+    const setActive = (n) => {
+      idx = n;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === n));
+      dots.forEach((d, k) => { d.classList.toggle('is-done', k < n); d.classList.remove('is-active'); });
+      void dots[n].offsetWidth; dots[n].classList.add('is-active');
+      schedule();
+    };
+    const go = (n) => {
+      n = (n + slides.length) % slides.length;
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      track.scrollTo({ left: slides[n].offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
+      setActive(n);
+    };
+    const schedule = () => { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(() => go(idx + 1), DUR); };
+    section.querySelector('[data-slide-prev]')?.addEventListener('click', () => go(idx - 1));
+    section.querySelector('[data-slide-next]')?.addEventListener('click', () => go(idx + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    const pause = (p) => { paused = p; section.classList.toggle('is-paused', p); p ? clearTimeout(timer) : schedule(); };
+    slider.addEventListener('mouseenter', () => pause(true));
+    slider.addEventListener('mouseleave', () => pause(false));
+    slider.addEventListener('focusin', () => pause(true));
+    slider.addEventListener('focusout', () => pause(false));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); } });
+    // sync when the user swipes/scrolls manually
+    let st;
+    track.addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+        let best = 0, dist = Infinity;
+        slides.forEach((s, k) => { const d = Math.abs(s.offsetLeft - pad - track.scrollLeft); if (d < dist) { dist = d; best = k; } });
+        if (best !== idx) setActive(best);
+      }, 120);
+    }, { passive: true });
+    // only run autoplay while visible
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (!paused) schedule(); } else clearTimeout(timer); }, { threshold: .3 }).observe(slider);
+    setActive(0);
+  }
+
   // payment estimator
   const c = document.querySelector('[data-calc]');
   if (c) {

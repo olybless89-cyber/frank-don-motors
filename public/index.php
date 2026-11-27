@@ -23,6 +23,7 @@ switch (true) {
         foreach (array_keys($cats) as $c) {
             $top = db_one("SELECT id FROM cars WHERE status = 'available' AND category = ? ORDER BY featured DESC, price DESC LIMIT 1", [$c]);
             if ($top && ($imgs = car_images((int)$top['id']))) $cats[$c]['img'] = img_src($imgs[0]);
+            $cats[$c]['cars'] = db_all("SELECT title, slug, price, year FROM cars WHERE status = 'available' AND category = ? ORDER BY featured DESC, price DESC LIMIT 3", [$c]);
         }
         $testimonials = db_all('SELECT * FROM testimonials ORDER BY sort, id');
         view('home', compact('featured', 'counts', 'cats', 'testimonials', 'stockCount') + ['brands' => brands()]);
