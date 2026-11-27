@@ -136,13 +136,13 @@ function og_default(): never {
 
 /** Per-car share image: car photo, name, plate-style price, key specs. */
 function og_car(array $car): never {
-    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v4');
+    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v5');
     $cache = og_cache_dir() . "/car-{$car['id']}-$key.jpg";
     if (is_file($cache)) og_send(file_get_contents($cache));
     $im = og_canvas();
     if (!empty($car['_cover']) && ($bg = og_load($car['_cover']))) { og_cover($im, $bg, .55); imagedestroy($bg); }
     og_gradient($im, '#0A1410', 127, 10, false, 250, OG_H);
-    og_gradient($im, '#0A1410', 60, 127, false, 0, 150);
+    og_gradient($im, '#0A1410', 28, 127, false, 0, 210);
     og_logo($im, 56, 40, 270);
     $tag = $car['status'] === 'sold' ? 'SOLD' : ($car['status'] === 'reserved' ? 'RESERVED' : ($car['badge'] ?: $car['condition']));
     if ($tag) {
