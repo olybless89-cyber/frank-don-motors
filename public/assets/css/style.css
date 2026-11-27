@@ -57,9 +57,9 @@ p{margin:0 0 1em}
 .header-in{display:flex;align-items:center;gap:2rem;height:76px}
 
 .logo{display:flex;align-items:center;gap:.75rem;color:inherit}
-.logo-img{display:block;height:54px;width:auto}
+.logo-img{display:block;height:58px;width:auto}
 .logo-on-dark{display:none}
-.footer-logo{height:54px}
+.footer-logo{height:64px}
 .logo-mark{width:46px;height:46px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-stretch:var(--wide);font-size:1rem;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
 .logo-text{display:flex;flex-direction:column;line-height:1.1}
 .logo-text strong{font-size:1.28rem;font-stretch:var(--wide);font-weight:900;letter-spacing:.01em}

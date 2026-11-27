@@ -119,7 +119,7 @@ function og_send(string $jpg): never {
 
 /** Site-wide share image: showroom photo, brand gradient, logo and headline. */
 function og_default(): never {
-    $cache = og_cache_dir() . '/default-v6.jpg';
+    $cache = og_cache_dir() . '/default-v7.jpg';
     if (is_file($cache)) og_send(file_get_contents($cache));
     $im = og_canvas();
     if ($bg = og_load(setting('hero'))) { og_cover($im, $bg, .6); imagedestroy($bg); }
@@ -136,7 +136,7 @@ function og_default(): never {
 
 /** Per-car share image: car photo, name, plate-style price, key specs. */
 function og_car(array $car): never {
-    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v6');
+    $key = md5($car['id'] . '|' . $car['title'] . '|' . $car['price'] . '|' . $car['status'] . '|' . ($car['_cover'] ?? '') . '|v7');
     $cache = og_cache_dir() . "/car-{$car['id']}-$key.jpg";
     if (is_file($cache)) og_send(file_get_contents($cache));
     $im = og_canvas();
