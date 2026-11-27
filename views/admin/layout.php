@@ -7,7 +7,7 @@ $newCount = (int)db_val("SELECT COUNT(*) FROM enquiries WHERE status = 'new'"); 
 <link rel="icon" href="/assets/img/favicon.svg"><link rel="stylesheet" href="/assets/css/style.css?v=10"><link rel="stylesheet" href="/assets/css/admin.css?v=10">
 </head><body class="admin">
 <aside class="a-side">
-  <a href="/admin" class="logo logo-light"><span class="logo-mark">FD</span><span class="logo-text"><strong>FDGLM</strong><small>Admin Panel</small></span></a>
+  <a href="/admin" class="logo"><img src="/assets/img/fdglm-logo-horizontal-white.svg" alt="Fran Don Global Links Motors Ltd" style="height:40px;width:auto"></a>
   <nav>
     <a href="/admin" class="<?= $cur === '/admin' ? 'active' : '' ?>"><?= icon('eye',18) ?>Dashboard</a>
     <a href="/admin/cars" class="<?= str_starts_with($cur, '/admin/cars') ? 'active' : '' ?>"><?= icon('car',18) ?>Cars</a>

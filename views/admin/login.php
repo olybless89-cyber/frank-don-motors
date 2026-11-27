@@ -6,7 +6,7 @@
 <link rel="icon" href="/assets/img/favicon.svg"><link rel="stylesheet" href="/assets/css/style.css?v=10"><link rel="stylesheet" href="/assets/css/admin.css?v=10">
 </head><body class="login-page">
 <form method="post" class="login-card form">
-  <a href="/" class="logo"><span class="logo-mark">FD</span><span class="logo-text"><strong>FDGLM</strong><small>Admin Panel</small></span></a>
+  <a href="/" class="logo"><img src="/assets/img/fdglm-logo-horizontal.svg" alt="Fran Don Global Links Motors Ltd" style="height:48px;width:auto"></a>
   <?php if ($flash): ?><div class="alert alert-<?= e($flash[1]) ?>"><?= e($flash[0]) ?></div><?php endif; ?>
   <?= csrf_field() ?>
   <label>Email<input name="email" type="email" required autofocus></label>
