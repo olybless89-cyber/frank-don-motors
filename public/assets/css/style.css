@@ -381,6 +381,8 @@ p{margin:0 0 1em}
   .wrap{width:calc(100% - 36px)}
   .hide-sm{display:none!important}
   .hero{min-height:auto;padding-top:120px}
+  .hero h1{font-size:2.3rem}
+  .logo-text small{max-width:15ch}
   .hero-proof{gap:1.4rem}.hero-proof b{font-size:1.35rem}
   .console{grid-template-columns:1fr 1fr;border-radius:var(--r-l) var(--r-l) 0 0;padding:.8rem}
   .console .btn{grid-column:1/-1;min-height:52px}
