@@ -2,7 +2,7 @@
 $hero = setting('hero');
 $brandCounts = [];
 foreach (db_all("SELECT brand, COUNT(*) AS n FROM cars WHERE status <> 'hidden' GROUP BY brand ORDER BY COUNT(*) DESC, brand") as $r) $brandCounts[$r['brand']] = (int)$r['n'];
-$typeCopy = ['Sedan' => 'Everyday comfort', 'SUV' => 'Space and presence', 'Luxury' => 'Top-spec flagships', 'Commercial' => 'Pickups that work'];
+$typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and presence', 'Luxury' => 'Flagship performance and finish', 'Commercial' => 'Pickups built to work'];
 ?>
 <section class="hero">
   <div class="hero-bg" style="background-image:url('<?= e($hero) ?>')" role="img" aria-label="FDGLM showroom"></div>
@@ -48,13 +48,20 @@ $typeCopy = ['Sedan' => 'Everyday comfort', 'SUV' => 'Space and presence', 'Luxu
 
 <section class="section bg-porcelain">
   <div class="wrap">
-    <div class="head"><div><h2>Shop by body type</h2></div></div>
-    <div class="types">
-      <?php foreach (CATEGORIES as $key => $label): ?>
-        <a class="type" href="/cars?category=<?= urlencode($key) ?>">
-          <?= silhouette($key) ?>
-          <strong><?= $label ?></strong>
-          <small><?= $typeCopy[$key] ?>, <?= (int)($counts[$key] ?? 0) ?> in stock</small>
+    <div class="head">
+      <div><h2>Shop by body type</h2><p>From everyday sedans to full-size luxury, every body type is in stock and ready to view in Lekki.</p></div>
+    </div>
+    <div class="bodies">
+      <?php foreach (CATEGORIES as $key => $label): $c = $cats[$key] ?? ['n' => 0, 'from' => 0, 'img' => null]; ?>
+        <a class="body-tile<?= $c['n'] ? '' : ' is-empty' ?>" href="/cars?category=<?= urlencode($key) ?>">
+          <?php if ($c['img']): ?><img src="<?= e($c['img']) ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
+          <span class="body-count"><?= $c['n'] ?> in stock</span>
+          <span class="body-info">
+            <strong><?= $label ?></strong>
+            <small><?= e($typeCopy[$key]) ?></small>
+            <?php if ($c['n']): ?><span class="body-from">From <b><?= naira($c['from']) ?></b></span><?php else: ?><span class="body-from">Ask us to source one</span><?php endif; ?>
+          </span>
+          <span class="body-go" aria-hidden="true"><?= icon('right', 20) ?></span>
         </a>
       <?php endforeach; ?>
     </div>

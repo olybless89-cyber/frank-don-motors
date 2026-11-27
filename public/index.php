@@ -14,10 +14,18 @@ switch (true) {
     case $path === '/':
         $featured = attach_cover(db_all("SELECT * FROM cars WHERE status <> 'hidden' ORDER BY CASE WHEN status = 'sold' THEN 1 ELSE 0 END, featured DESC, id DESC LIMIT 8"));
         $stockCount = (int)db_val("SELECT COUNT(*) FROM cars WHERE status = 'available'");
-        $counts = [];
-        foreach (db_all("SELECT category, COUNT(*) AS n FROM cars WHERE status <> 'hidden' GROUP BY category") as $r) $counts[$r['category']] = (int)$r['n'];
+        $counts = []; $cats = [];
+        foreach (db_all("SELECT category, COUNT(*) AS n, MIN(price) AS from_price FROM cars WHERE status = 'available' GROUP BY category") as $r) {
+            $counts[$r['category']] = (int)$r['n'];
+            $cats[$r['category']] = ['n' => (int)$r['n'], 'from' => (int)$r['from_price'], 'img' => null];
+        }
+        // hero photo per body type: the most valuable available car in that category
+        foreach (array_keys($cats) as $c) {
+            $top = db_one("SELECT id FROM cars WHERE status = 'available' AND category = ? ORDER BY featured DESC, price DESC LIMIT 1", [$c]);
+            if ($top && ($imgs = car_images((int)$top['id']))) $cats[$c]['img'] = img_src($imgs[0]);
+        }
         $testimonials = db_all('SELECT * FROM testimonials ORDER BY sort, id');
-        view('home', compact('featured', 'counts', 'testimonials', 'stockCount') + ['brands' => brands()]);
+        view('home', compact('featured', 'counts', 'cats', 'testimonials', 'stockCount') + ['brands' => brands()]);
         break;
 
     case $path === '/cars':
