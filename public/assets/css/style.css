@@ -197,7 +197,8 @@ p{margin:0 0 1em}
 .slide-index{display:block;font-variant-numeric:tabular-nums;font-weight:700;font-size:.85rem;color:var(--amber);margin-bottom:.8rem;letter-spacing:.04em}
 .slide h3{color:#fff;font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:900;letter-spacing:-.035em;line-height:.95;margin:0 0 .3em}
 .slide-body p{color:rgba(255,255,255,.8);font-size:1.08rem;margin-bottom:1.2rem}
-.slide-meta{display:flex;gap:1.6rem;margin-bottom:1.6rem;color:rgba(255,255,255,.7);font-size:.95rem}
+.slide-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-bottom:1.6rem;color:rgba(255,255,255,.7);font-size:.95rem}
+.slide-meta span{white-space:nowrap}
 .slide-meta b{color:#fff;font-stretch:var(--wide);font-weight:800;font-size:1.15rem;margin-right:.15em}
 .slide-cars{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;flex:0 1 380px;min-width:0;align-self:flex-end;opacity:0;transform:translateX(16px);transition:opacity .7s .35s var(--ease),transform .7s .35s var(--ease)}
 .slide.is-active .slide-cars{opacity:1;transform:none}
@@ -228,6 +229,7 @@ p{margin:0 0 1em}
   .slider-track{gap:.8rem}
   .slider-progress{gap:.6rem}.dot-label{font-size:.72rem}
   .slide-cars li:nth-child(3){display:none}
+  .slide h3{font-size:2.5rem}.slide-meta{gap:.3rem 1.1rem;font-size:.88rem}.slide-body p{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){.slide-bg{transition:none}.slider-progress button.is-active .dot-bar i{animation:none;width:100%}}
 
