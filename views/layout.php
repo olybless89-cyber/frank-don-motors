@@ -9,7 +9,7 @@ $nav = ['/cars' => 'Cars for sale', '/sell' => 'Sell or swap', '/about' => 'Abou
 $flash = flash();
 $bodyClass = trim(($isHome ? 'is-home ' : '') . ($bodyClass ?? ''));
 $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd', 'alternateName' => 'FDGLM',
-  'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => base_url() . '/og/default.jpg', 'logo' => base_url() . '/assets/img/fdglm-logo-horizontal-on-white.png?v=4',
+  'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => base_url() . '/og/default.jpg', 'logo' => base_url() . '/assets/img/fdglm-logo-horizontal-on-white.png?v=5',
   'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Lagos', 'addressCountry' => 'NG'],
   'openingHours' => ['Mo-Fr 08:00-18:00', 'Sa 09:00-17:00']];
 ?><!doctype html>
@@ -38,11 +38,11 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:image:alt" content="<?= e($ogAlt) ?>">
 <meta name="theme-color" content="#0E4A38">
-<link rel="icon" href="/assets/img/favicon-64.png?v=4" type="image/png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4">
+<link rel="icon" href="/assets/img/favicon-64.png?v=5" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=19">
+<link rel="stylesheet" href="/assets/css/style.css?v=20">
 <script type="application/ld+json"><?= json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?= $head ?? '' ?>
 </head>
@@ -51,7 +51,7 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <header class="header" id="top" data-header>
   <div class="wrap header-in">
     <a href="/" class="logo" aria-label="Fran Don Global Links Motors Ltd, home">
-      <img class="logo-img" src="/assets/img/fdglm-logo-light.png?v=4" alt="Fran Don Global Links Motors Ltd" width="300" height="56">
+      <img class="logo-img" src="/assets/img/fdglm-logo-light.png?v=5" alt="Fran Don Global Links Motors Ltd" width="300" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <?php foreach ($nav as $href => $label): ?>
@@ -76,7 +76,7 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <footer class="footer">
   <div class="wrap footer-top">
     <div>
-      <a href="/" class="logo"><img class="logo-img footer-logo" src="/assets/img/fdglm-logo-dark.png?v=4" alt="Fran Don Global Links Motors Ltd" width="260" height="52" loading="lazy"></a>
+      <a href="/" class="logo"><img class="logo-img footer-logo" src="/assets/img/fdglm-logo-dark.png?v=5" alt="Fran Don Global Links Motors Ltd" width="260" height="52" loading="lazy"></a>
       <p>Inspected foreign-used and brand new vehicles, sold with clear paperwork from our Lekki showroom and delivered anywhere in Nigeria.</p>
       <div class="socials">
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?>WhatsApp</a>
