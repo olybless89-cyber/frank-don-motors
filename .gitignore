@@ -1,0 +1,4 @@
+/data/
+/public/uploads/seed/
+.DS_Store
+.env

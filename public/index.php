@@ -1,0 +1,100 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+$path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/') ?: '/';
+$method = $_SERVER['REQUEST_METHOD'];
+
+// Built-in server: serve static files directly
+if (PHP_SAPI === 'cli-server' && $path !== '/' && is_file(__DIR__ . $path)) return false;
+
+if (str_starts_with($path, '/admin')) { require ROOT . '/app/admin.php'; exit; }
+
+switch (true) {
+    case $path === '/':
+        $featured = attach_cover(db_all("SELECT * FROM cars WHERE featured = 1 AND status <> 'hidden' ORDER BY id DESC LIMIT 8"));
+        $counts = [];
+        foreach (db_all("SELECT category, COUNT(*) AS n FROM cars WHERE status <> 'hidden' GROUP BY category") as $r) $counts[$r['category']] = (int)$r['n'];
+        $testimonials = db_all('SELECT * FROM testimonials ORDER BY sort, id');
+        view('home', compact('featured', 'counts', 'testimonials') + ['brands' => brands()]);
+        break;
+
+    case $path === '/cars':
+        $f = array_intersect_key($_GET, array_flip(['q', 'category', 'brand', 'condition', 'min', 'max', 'sort', 'year_from']));
+        $f = array_map(fn($v) => is_string($v) ? trim($v) : '', $f);
+        $page = max(1, (int)($_GET['page'] ?? 1)); $per = 12; $total = 0;
+        $cars = search_cars($f, $per, ($page - 1) * $per, $total);
+        view('cars', compact('cars', 'f', 'page', 'per', 'total') + ['brands' => brands()]);
+        break;
+
+    case (bool)preg_match('#^/cars/([a-z0-9-]+)$#', $path, $m):
+        $car = db_one("SELECT * FROM cars WHERE (slug = ? OR CAST(id AS VARCHAR(20)) = ?) AND status <> 'hidden'", [$m[1], $m[1]]);
+        if (!$car) { http_response_code(404); view('404'); break; }
+        db_exec('UPDATE cars SET views = views + 1 WHERE id = ?', [$car['id']]);
+        $images = car_images((int)$car['id']);
+        $similar = attach_cover(db_all("SELECT * FROM cars WHERE id <> ? AND status <> 'hidden' AND (category = ? OR brand = ?) ORDER BY featured DESC, id DESC LIMIT 4",
+            [$car['id'], $car['category'], $car['brand']]));
+        view('car', compact('car', 'images', 'similar'));
+        break;
+
+    case $path === '/enquire' && $method === 'POST':
+        check_csrf();
+        if (post('website') !== '') redirect('/'); // honeypot
+        $type = in_array(post('type'), ['car', 'inspection', 'contact', 'sell'], true) ? post('type') : 'contact';
+        $name = post('name'); $phone = post('phone'); $back = post('back', '/');
+        if ($name === '' || $phone === '') { flash('Please enter your name and phone number.', 'err'); redirect($back); }
+        $msg = post('message');
+        if ($type === 'sell') {
+            $msg = "Vehicle: " . post('vehicle') . "\nYear: " . post('year') . "\nMileage: " . post('mileage') . "\nAsking price: " . post('asking') . "\nInterested in swap: " . (post('swap') ? 'Yes' : 'No') . "\n\n" . $msg;
+        }
+        db_insert('enquiries', [
+            'type' => $type, 'car_id' => (int)post('car_id') ?: null, 'name' => mb_substr($name, 0, 160), 'email' => mb_substr(post('email'), 0, 190),
+            'phone' => mb_substr($phone, 0, 60), 'subject' => mb_substr(post('subject', ucfirst($type) . ' enquiry'), 0, 200), 'message' => mb_substr($msg, 0, 5000),
+            'preferred_date' => mb_substr(trim(post('date') . ' ' . post('time')), 0, 40),
+        ]);
+        flash($type === 'inspection' ? 'Inspection request received! Our team will call you to confirm the time.' : 'Thank you! Your message has been received. We will get back to you shortly.');
+        redirect($back . (str_contains($back, '#') ? '' : '#sent'));
+
+    case $path === '/saved':
+        view('saved'); break;
+
+    case $path === '/saved/list':
+        $ids = array_filter(array_map('intval', explode(',', $_GET['ids'] ?? '')));
+        $cars = $ids ? attach_cover(db_all('SELECT * FROM cars WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', $ids)) : [];
+        foreach ($cars as $car) { include VIEWS . '/partials/card.php'; }
+        if (!$cars) echo '';
+        break;
+
+    case (bool)preg_match('#^/media/(\d+)$#', $path, $m):
+        $r = media_get((int)$m[1]);
+        if (!$r) { http_response_code(404); exit; }
+        header('Content-Type: ' . $r['mime']);
+        header('Cache-Control: public, max-age=31536000, immutable');
+        echo $r['data'];
+        break;
+
+    case $path === '/about': view('about'); break;
+    case $path === '/contact': view('contact'); break;
+    case $path === '/sell': view('sell'); break;
+    case $path === '/privacy': view('legal', ['kind' => 'privacy']); break;
+    case $path === '/terms': view('legal', ['kind' => 'terms']); break;
+
+    case $path === '/sitemap.xml':
+        header('Content-Type: application/xml');
+        $b = base_url();
+        echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+        foreach (['/', '/cars', '/about', '/contact', '/sell'] as $u) echo "<url><loc>$b$u</loc></url>";
+        foreach (db_all("SELECT slug FROM cars WHERE status <> 'hidden'") as $c) echo '<url><loc>' . $b . '/cars/' . e($c['slug']) . '</loc></url>';
+        echo '</urlset>';
+        break;
+
+    case $path === '/robots.txt':
+        header('Content-Type: text/plain');
+        echo "User-agent: *\nDisallow: /admin\nSitemap: " . base_url() . "/sitemap.xml\n";
+        break;
+
+    case $path === '/healthz': echo 'ok'; break;
+
+    default:
+        http_response_code(404); view('404');
+}

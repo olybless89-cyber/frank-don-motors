@@ -1,0 +1,16 @@
+<?php $flash = flash(); ?>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin Login | FDGLM</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/img/favicon.svg"><link rel="stylesheet" href="/assets/css/style.css?v=3"><link rel="stylesheet" href="/assets/css/admin.css?v=3">
+</head><body class="login-page">
+<form method="post" class="login-card form">
+  <a href="/" class="logo"><span class="logo-mark">FD</span><span class="logo-text"><strong>FDGLM</strong><small>Admin Panel</small></span></a>
+  <?php if ($flash): ?><div class="alert alert-<?= e($flash[1]) ?>"><?= e($flash[0]) ?></div><?php endif; ?>
+  <?= csrf_field() ?>
+  <label>Email<input name="email" type="email" required autofocus></label>
+  <label>Password<input name="password" type="password" required></label>
+  <button class="btn btn-gold btn-block">Sign In</button>
+</form>
+</body></html>
