@@ -2,7 +2,9 @@
 $title = $car['title'] . ' for sale, ' . naira($car['price']) . ' | FDGLM';
 $desc = mb_substr($car['year'] . ' ' . $car['title'] . ', ' . $car['condition'] . ', ' . $car['mileage'] . '. ' . $car['description'], 0, 300);
 $srcs = array_map('img_src', $images) ?: ['/assets/img/placeholder.svg'];
-$ogImage = str_starts_with($srcs[0], 'http') ? $srcs[0] : base_url() . $srcs[0];
+$ogImage = base_url() . '/og/car/' . (int)$car['id'] . '.jpg';
+$ogAlt = $car['title'] . ' for sale at ' . naira($car['price']);
+$ogType = 'product';
 $url = base_url() . '/cars/' . $car['slug'];
 $bodyClass = 'has-cta';
 $waText = "Hello FDGLM, I'm interested in the {$car['title']} (" . naira($car['price']) . "). Is it still available?\n$url";
@@ -11,7 +13,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'Car', 'name' => $car['tit
   'image' => array_map(fn($s) => str_starts_with($s, 'http') ? $s : base_url() . $s, $srcs), 'description' => $car['description'],
   'offers' => ['@type' => 'Offer', 'price' => (int)$car['price'], 'priceCurrency' => 'NGN', 'availability' => $car['status'] === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', 'url' => $url,
     'seller' => ['@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd']]];
-$head = '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+$head = '<meta property="product:price:amount" content="' . (int)$car['price'] . '"><meta property="product:price:currency" content="NGN">' . '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], ['shield', 'Condition', $car['condition']], ['car', 'Body type', CATEGORIES[$car['category']] ?? $car['category']],
   ['engine', 'Engine', $car['engine']], ['road', 'Mileage', $car['mileage']], ['fuel', 'Fuel', $car['fuel']], ['gear', 'Transmission', $car['transmission']], ['palette', 'Colour', $car['color']]];
 ?>

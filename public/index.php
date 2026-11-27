@@ -94,6 +94,17 @@ switch (true) {
         echo "User-agent: *\nDisallow: /admin\nSitemap: " . base_url() . "/sitemap.xml\n";
         break;
 
+    case $path === '/og/default.jpg':
+        require ROOT . '/app/og.php'; og_default();
+
+    case (bool)preg_match('#^/og/car/(\d+)\.jpg$#', $path, $m):
+        require ROOT . '/app/og.php';
+        $car = db_one('SELECT * FROM cars WHERE id = ?', [(int)$m[1]]);
+        if (!$car) { http_response_code(404); exit; }
+        $imgs = car_images((int)$car['id']);
+        $car['_cover'] = $imgs ? img_src($imgs[0]) : '';
+        og_car($car);
+
     case $path === '/healthz': echo 'ok'; break;
 
     default:

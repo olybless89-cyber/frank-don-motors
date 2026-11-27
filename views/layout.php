@@ -1,14 +1,15 @@
 <?php
 $title = $title ?? 'Fran Don Global Links Motors Ltd | Foreign-used and brand new cars in Lagos';
 $desc = $desc ?? "Fran Don Global Links Motors Ltd (FDGLM) sells inspected foreign-used (Tokunbo) and brand new Toyota, Lexus, Mercedes-Benz, Land Rover and Ford vehicles from our Lekki showroom, with delivery across Nigeria.";
-$ogImage = $ogImage ?? (str_starts_with(setting('hero'), 'http') ? setting('hero') : base_url() . setting('hero'));
+$ogImage = $ogImage ?? base_url() . '/og/default.jpg';
+$ogAlt = $ogAlt ?? 'Fran Don Global Links Motors Ltd: trusted cars, honest deals, across Nigeria';
 $cur = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') ?: '/';
 $isHome = $cur === '/';
 $nav = ['/cars' => 'Cars for sale', '/sell' => 'Sell or swap', '/about' => 'About', '/contact' => 'Contact'];
 $flash = flash();
 $bodyClass = trim(($isHome ? 'is-home ' : '') . ($bodyClass ?? ''));
 $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd', 'alternateName' => 'FDGLM',
-  'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => $ogImage, 'logo' => base_url() . '/assets/img/fdglm-logo-horizontal-on-white.png',
+  'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => base_url() . '/og/default.jpg', 'logo' => base_url() . '/assets/img/fdglm-logo-horizontal-on-white.png',
   'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Lagos', 'addressCountry' => 'NG'],
   'openingHours' => ['Mo-Fr 08:00-18:00', 'Sa 09:00-17:00']];
 ?><!doctype html>
@@ -19,18 +20,29 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e(base_url() . $cur) ?>">
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= e($ogType ?? 'website') ?>">
 <meta property="og:site_name" content="Fran Don Global Links Motors Ltd">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e(base_url() . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
+<meta property="og:locale" content="en_NG">
 <meta property="og:image" content="<?= e($ogImage) ?>">
+<meta property="og:image:secure_url" content="<?= e($ogImage) ?>">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= e($ogAlt) ?>">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($title) ?>">
+<meta name="twitter:description" content="<?= e($desc) ?>">
+<meta name="twitter:image" content="<?= e($ogImage) ?>">
+<meta name="twitter:image:alt" content="<?= e($ogAlt) ?>">
 <meta name="theme-color" content="#0E4A38">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=12">
+<link rel="stylesheet" href="/assets/css/style.css?v=13">
 <script type="application/ld+json"><?= json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?= $head ?? '' ?>
 </head>

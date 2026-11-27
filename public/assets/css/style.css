@@ -58,7 +58,7 @@ p{margin:0 0 1em}
 .is-home .header{position:fixed;left:0;right:0;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
 .is-home .header.solid{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line-2);color:var(--ink)}
 .logo{display:flex;align-items:center;gap:.75rem;color:inherit}
-.logo-img{display:block;height:46px;width:auto}
+.logo-img{display:block;height:54px;width:auto}
 .logo-on-dark{display:none}
 .is-home .header:not(.solid) .logo-on-light{display:none}
 .is-home .header:not(.solid) .logo-on-dark{display:block}
@@ -390,7 +390,7 @@ body.nav-open .header .logo-on-dark{display:none!important}body.nav-open .header
   .hide-sm{display:none!important}
   .hero{min-height:auto;padding-top:120px}
   .hero h1{font-size:2.3rem}
-  .logo-img{height:36px}
+  .logo-img{height:44px}
   .hero-proof{gap:1.4rem}.hero-proof b{font-size:1.35rem}
   .console{grid-template-columns:1fr 1fr;border-radius:var(--r-l) var(--r-l) 0 0;padding:.8rem}
   .console .btn{grid-column:1/-1;min-height:52px}
