@@ -2,7 +2,7 @@
 <section class="page-head"><div class="wrap"><h1><?= $kind === 'privacy' ? 'Privacy Policy' : 'Terms of Service' ?></h1></div></section>
 <section class="section"><div class="wrap prose">
 <?php if ($kind === 'privacy'): ?>
-  <p>Fran Don Global Links Motors ("FDGLM") respects your privacy. This policy explains what we collect when you use this website.</p>
+  <p>Fran Don Global Links Motors Ltd ("FDGLM") respects your privacy. This policy explains what we collect when you use this website.</p>
   <h3>Information we collect</h3><p>When you send an enquiry, book an inspection or submit a sell/swap request, we collect the details you provide, such as your name, phone number, email address and message.</p>
   <h3>How we use it</h3><p>We use your details only to respond to your enquiry, arrange inspections and keep you informed about the vehicle you asked about. We do not sell your information.</p>
   <h3>Saved cars</h3><p>Cars you save are stored in your own browser and are not sent to us.</p>

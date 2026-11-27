@@ -1,5 +1,5 @@
 <?php
-$title = $title ?? 'FDGLM - Fran Don Global Links Motors | Premium Car Sales in Nigeria';
+$title = $title ?? 'FDGLM - Fran Don Global Links Motors Ltd | Premium Car Sales in Nigeria';
 $desc = $desc ?? "Nigeria's trusted car dealership. Foreign-used (Tokunbo) and brand new Toyota, Lexus, Mercedes-Benz, Land Rover, Ford and more at competitive prices.";
 $ogImage = $ogImage ?? (str_starts_with(setting('hero'), 'http') ? setting('hero') : base_url() . setting('hero'));
 $cur = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') ?: '/';
@@ -15,6 +15,7 @@ $flash = flash();
 <meta name="keywords" content="cars for sale Nigeria, foreign used cars, tokunbo cars, car dealership Lagos, buy cars Nigeria, FDGLM">
 <link rel="canonical" href="<?= e(base_url() . $cur) ?>">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Fran Don Global Links Motors Ltd">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
@@ -39,7 +40,7 @@ $flash = flash();
   <div class="wrap header-in">
     <a href="/" class="logo" aria-label="FDGLM home">
       <span class="logo-mark">FD</span>
-      <span class="logo-text"><strong>FDGLM</strong><small>Fran Don Global Links Motors</small></span>
+      <span class="logo-text"><strong>FDGLM</strong><small>Fran Don Global Links Motors Ltd</small></span>
     </a>
     <nav class="nav" id="nav">
       <?php foreach ($nav as $href => $label): ?>
@@ -63,8 +64,8 @@ $flash = flash();
 <footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <a href="/" class="logo logo-light"><span class="logo-mark">FD</span><span class="logo-text"><strong>FDGLM</strong><small>Fran Don Global Links Motors</small></span></a>
-      <p class="muted">Fran Don Global Links Motors — your trusted partner for quality foreign-used and brand new vehicles in Nigeria.</p>
+      <a href="/" class="logo logo-light"><span class="logo-mark">FD</span><span class="logo-text"><strong>FDGLM</strong><small>Fran Don Global Links Motors Ltd</small></span></a>
+      <p class="muted">Fran Don Global Links Motors Ltd — your trusted partner for quality foreign-used and brand new vehicles in Nigeria.</p>
       <div class="socials">
         <?php foreach (['instagram' => 'IG', 'facebook' => 'FB', 'twitter' => 'X', 'tiktok' => 'TT'] as $k => $l): if (setting($k)): ?>
           <a href="<?= e(setting($k)) ?>" target="_blank" rel="noopener"><?= $l ?></a>
@@ -90,7 +91,7 @@ $flash = flash();
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <?= date('Y') ?> FDGLM. All rights reserved.</span>
+    <span>© <?= date('Y') ?> Fran Don Global Links Motors Ltd. All rights reserved.</span>
     <span><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span>
     <span>Powered by <a href="https://digitalweboracleict.com" target="_blank" rel="noopener">DWO</a></span>
   </div>

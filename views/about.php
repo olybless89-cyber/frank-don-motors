@@ -1,13 +1,13 @@
-<?php $title = 'About Us | FDGLM - Fran Don Global Links Motors'; ?>
+<?php $title = 'About Us | FDGLM - Fran Don Global Links Motors Ltd'; ?>
 <section class="page-head">
-  <div class="wrap"><h1>About FDGLM</h1><p>Fran Don Global Links Motors — your trusted partner for quality foreign-used and brand new vehicles in Nigeria for over a decade.</p></div>
+  <div class="wrap"><h1>About FDGLM</h1><p>Fran Don Global Links Motors Ltd — your trusted partner for quality foreign-used and brand new vehicles in Nigeria for over a decade.</p></div>
 </section>
 <section class="section">
   <div class="wrap split">
     <div>
       <span class="eyebrow dark">Our Story</span>
       <h2>Making car buying in Nigeria simple and honest</h2>
-      <p>Founded with a vision to revolutionise the car buying experience in Nigeria, Fran Don Global Links Motors has grown to become one of the most trusted names in the automotive industry.</p>
+      <p>Founded with a vision to revolutionise the car buying experience in Nigeria, Fran Don Global Links Motors Ltd has grown to become one of the most trusted names in the automotive industry.</p>
       <p>With over 10 years of experience, we have successfully served hundreds of satisfied customers across Nigeria, delivering quality vehicles that meet and exceed expectations.</p>
       <p>Our commitment to transparency, quality, and customer satisfaction has earned us the trust of individuals, families, and businesses alike.</p>
       <a href="/cars" class="btn btn-gold">See Our Cars</a>
