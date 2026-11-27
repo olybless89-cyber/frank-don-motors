@@ -4,10 +4,10 @@ $newCount = (int)db_val("SELECT COUNT(*) FROM enquiries WHERE status = 'new'"); 
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>FDGLM Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<link rel="icon" href="/assets/img/favicon-64.png?v=5"><link rel="stylesheet" href="/assets/css/style.css?v=10"><link rel="stylesheet" href="/assets/css/admin.css?v=10">
+<link rel="icon" href="/assets/img/favicon-64.png?v=6"><link rel="stylesheet" href="/assets/css/style.css?v=21"><link rel="stylesheet" href="/assets/css/admin.css?v=21">
 </head><body class="admin">
 <aside class="a-side">
-  <a href="/admin" class="logo"><img src="/assets/img/fdglm-logo-dark.png?v=5" alt="Fran Don Global Links Motors Ltd" style="height:40px;width:auto"></a>
+  <a href="/admin" class="logo"><img src="/assets/img/fdglm-logo-header.png?v=6" alt="Fran Don Global Links Motors Ltd" style="height:96px;width:auto"></a>
   <nav>
     <a href="/admin" class="<?= $cur === '/admin' ? 'active' : '' ?>"><?= icon('eye',18) ?>Dashboard</a>
     <a href="/admin/cars" class="<?= str_starts_with($cur, '/admin/cars') ? 'active' : '' ?>"><?= icon('car',18) ?>Cars</a>

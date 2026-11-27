@@ -54,3 +54,10 @@ form.inline{display:inline}
 
 .a-side .logo{color:#fff}.a-side .logo-mark{background:#fff;color:var(--green)}
 .a-stats strong{font-stretch:125%}
+
+.login-page{background:#000}
+.login-card{background:#0b0b0b;border:1px solid #262626;color:#fff}
+.login-card label{color:#ddd}
+.login-card .logo{justify-content:center}
+.a-side{background:#000}
+.a-side .logo{justify-content:center}

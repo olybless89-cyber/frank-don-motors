@@ -1,8 +1,9 @@
 /* FDGLM — racing green, porcelain, wide-set Archivo */
 :root{
-  --green:#0E4A38;--green-2:#0A3829;--green-3:#13604A;--green-tint:#E4EEE9;
+  --green:#9C6A08;--green-2:#000000;--green-3:#B98110;--green-tint:#FBF1DA;
+  --black:#000000;--gold:#E8A317;--gold-hi:#FFD45A;--gold-deep:#9C6A08;--chrome:#DADDE1;--gold-grad:linear-gradient(180deg,#FFD45A 0%,#E8A317 55%,#C98A0C 100%);
   --ink:#14181D;--ink-2:#2A3038;--steel:#6A737D;--line:#DCDFDB;--line-2:#E9EBE8;
-  --porcelain:#F2F3F0;--white:#fff;--amber:#F2A900;--wa:#1FAF5B;--red:#C2410C;
+  --porcelain:#F2F3F0;--white:#fff;--amber:#E8A317;--wa:#1FAF5B;--red:#C2410C;
   --r-s:6px;--r-m:10px;--r-l:18px;
   --wide:125%;--shadow:0 1px 2px rgba(20,24,29,.06),0 8px 24px -8px rgba(20,24,29,.12);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -473,4 +474,64 @@ p{margin:0 0 1em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ================= Black & gold theme (from the FDGLM logo) ================= */
+::selection{background:var(--gold-hi);color:#000}
+.btn-primary,.btn-gold{background:var(--gold-grad);color:#000;border-color:transparent}
+.btn-primary:hover,.btn-gold:hover{background:var(--gold-grad);filter:brightness(1.08)}
+.btn-light{background:#fff;color:#000}
+.header{background:#000;border-bottom:1px solid #1c1c1c;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header-in{height:96px}
+.logo-img{height:84px}
+.nav a{color:#E6E7EA;opacity:1}
+.nav a:hover{color:var(--gold-hi)}
+.nav a.active{color:var(--gold-hi)}
+.nav a.active::after{background:var(--gold-grad)}
+.header-call{color:var(--chrome)}
+.header-call .ic{color:var(--gold)}
+.icon-btn,.menu-btn{border-color:#333;color:#fff}
+.icon-btn:hover{border-color:var(--gold)}
+.saved-count{background:var(--gold);color:#000}
+.page-head{background:#000;border-bottom:1px solid #1c1c1c}
+.page-head h1{color:#fff}
+.page-head p{color:#B4B8BE}
+.page-head .crumbs{color:#8D9298}.page-head .crumbs span{color:var(--gold-hi)}
+.page-head .crumbs a:hover{color:var(--gold-hi)}
+.bg-green{background:#000}
+.body-section{background:#000}
+.visit{background:#000;border:1px solid #2a2a2a}
+.quote:first-child{background:#000;color:#fff}
+.quote:first-child .avatar{background:var(--gold-grad);color:#000}
+.avatar{background:#000;color:var(--gold-hi)}
+.plate::before{background:var(--gold-grad)}
+.plate{border-color:#000}
+.figures b,.stats4 b{color:var(--gold-deep)}
+.bg-green .stats4 b,.section.bg-green .stats4 b{color:var(--gold-hi)}
+.process li::before{background:var(--gold-grad);color:#000}
+.tag-deal{background:var(--gold-grad);color:#000}
+.dot-bar i{background:var(--gold-grad)}
+.slide-index{color:var(--gold-hi)}
+.body-go{color:#000}
+.body-tile:hover .body-go{background:var(--gold-grad)}
+.footer{background:#000;color:#A9ADB3;border-top:1px solid #1c1c1c}
+.footer h4{color:var(--gold-hi)}
+.footer a:hover{color:var(--gold-hi)}
+.footer-logo{height:150px}
+.footer-bottom{border-color:#1c1c1c}
+.footer-bottom .dwo a{color:var(--gold-hi)}
+.socials a{border-color:#333}
+.socials a:hover{border-color:var(--gold)}
+.text-link{color:var(--gold-deep)}
+.mission{border-left-color:var(--gold)}
+@media (max-width:920px){
+  .nav{top:96px;background:#000;color:#fff;border-bottom:1px solid #1c1c1c}
+  .nav a{border-bottom-color:#1c1c1c}
+  body.nav-open .header{background:#000;color:#fff}
+}
+@media (max-width:640px){
+  .header-in{height:78px}
+  .logo-img{height:66px}
+  .nav{top:78px}
+  .footer-logo{height:120px}
 }

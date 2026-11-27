@@ -2,8 +2,6 @@
 $title = $car['title'] . ' for sale, ' . naira($car['price']) . ' | FDGLM';
 $desc = mb_substr($car['year'] . ' ' . $car['title'] . ', ' . $car['condition'] . ', ' . $car['mileage'] . '. ' . $car['description'], 0, 300);
 $srcs = array_map('img_src', $images) ?: ['/assets/img/placeholder.svg'];
-$ogImage = base_url() . '/og/car/' . (int)$car['id'] . '.jpg';
-$ogAlt = $car['title'] . ' for sale at ' . naira($car['price']);
 $ogType = 'product';
 $url = base_url() . '/cars/' . $car['slug'];
 $bodyClass = 'has-cta';
