@@ -208,8 +208,7 @@ function promo_snow($im, int $W, int $H, int $n, int $seed): void {
 function promo_christmas(string $format): never {
     [$W, $H] = PROMO_FORMATS[$format] ?? PROMO_FORMATS['post'];
     $year = (int)date('Y') + ((int)date('n') >= 11 ? 1 : 0);
-    $hero = promo_cars(1)[0] ?? null;
-    $key = md5('xmas' . $format . $year . ($hero['id'] ?? '') . ($hero['cover'] ?? '') . setting('phone') . setting('phone2') . 'v3');
+    $key = md5('xmas-nocar' . $format . $year . setting('phone') . setting('phone2') . 'v5');
     $cache = og_cache_dir() . "/xmas-$format-$key.png";
     if (is_file($cache)) promo_send_named(file_get_contents($cache), "FDGLM-Seasons-Greetings-$format");
 
@@ -217,26 +216,26 @@ function promo_christmas(string $format): never {
     imagealphablending($im, true);
     imagefill($im, 0, 0, og_col($im, '#000000'));
     $cx = intdiv($W, 2); $m = 60;
-    $S = match ($format) { 'square' => .8, 'story' => 1.15, default => 1.0 };
+    $S = match ($format) { 'square' => .82, 'story' => 1.22, default => 1.08 };
+    $footerH = (int)(($format === 'story' ? 330 : 200) * min(1, $S));
 
-    // hero car photo, faded into black, in the lower part of the page
-    $photoTop = (int)($H * ($format === 'square' ? .52 : ($format === 'story' ? .50 : .52)));
-    $photoBottom = $H - (int)(($format === 'story' ? 300 : 190) * min(1, $S));
-    if ($hero && ($src = og_load($hero['cover']))) {
-        $pw = $W; $ph = $photoBottom - $photoTop;
-        $sw = imagesx($src); $sh = imagesy($src); $s = max($pw / $sw, $ph / $sh);
-        $cw = (int)($pw / $s); $ch = (int)($ph / $s);
-        imagecopyresampled($im, $src, 0, $photoTop, (int)(($sw - $cw) / 2), (int)(($sh - $ch) * .5), $pw, $ph, $cw, $ch);
-        imagedestroy($src);
-        // fade top and bottom edges into black, darken overall a touch
-        for ($i = 0; $i < 180; $i++) { $a = (int)(127 * $i / 180); imagefilledrectangle($im, 0, $photoTop + $i, $W, $photoTop + $i, og_col($im, '#000000', $a)); }
-        for ($i = 0; $i < 160; $i++) { $a = (int)(127 * $i / 160); imagefilledrectangle($im, 0, $photoBottom - $i, $W, $photoBottom - $i, og_col($im, '#000000', $a)); }
-        imagefilledrectangle($im, 0, $photoTop, $W, $photoBottom, og_col($im, '#000000', 95));
-    }
+    // script headline size that fits the width
+    $ms = 132 * $S;
+    while ($ms > 40 && og_width('Merry Christmas', $ms, 'great-vibes') > $W - 2 * $m - 40) $ms -= 2;
+    $lh = (int)(170 * $S);
 
-    // warm glow + snow + hanging baubles
-    promo_glow($im, $cx, (int)($H * .30), (int)($W * .48), (int)($H * .2));
-    promo_snow($im, $W, $H, (int)(140 * $S), 2026);
+    // vertical steps of the greeting block, so it can be centred between the top and the footer
+    $steps = [
+        'logo' => $lh, 'season' => (int)(58 * $S), 'merry' => (int)($ms * 1.12), 'prosper' => (int)(86 * $S),
+        'year' => (int)(104 * $S), 'wish1' => (int)(62 * $S), 'wish2' => (int)(34 * $S), 'thanks' => (int)(64 * $S),
+        'garland' => (int)(120 * $S),
+    ];
+    $blockH = array_sum($steps);
+    $top = max((int)(40 * $S), intdiv($H - $footerH - $blockH, 2) + (int)(30 * $S));
+
+    // atmosphere
+    promo_glow($im, $cx, $top + $lh + $steps['season'] + (int)($steps['merry'] * .7), (int)($W * .46), (int)($ms * .85));
+    promo_snow($im, $W, $H, (int)(170 * $S), 2026);
     $b = (int)(26 * $S);
     promo_bauble($im, 70, 0, (int)(110 * $S), $b, GOLD);
     promo_bauble($im, 150, 0, (int)(60 * $S), (int)($b * .7), '#E4E6EA');
@@ -245,44 +244,46 @@ function promo_christmas(string $format): never {
     promo_bauble($im, $W - 150, 0, (int)(70 * $S), (int)($b * .75), '#C98A0C');
     promo_bauble($im, $W - 225, 0, (int)(40 * $S), (int)($b * .6), '#E4E6EA');
 
-    // logo
-    $y = (int)(($format === 'story' ? 170 : 46) * 1);
+    $y = $top;
     if ($logo = @imagecreatefrompng(PUB . '/assets/img/fdglm-logo-header.png')) {
-        $lh = (int)(165 * $S); $lw = (int)(imagesx($logo) * $lh / imagesy($logo));
+        $lw = (int)(imagesx($logo) * $lh / imagesy($logo));
         imagecopyresampled($im, $logo, $cx - intdiv($lw, 2), $y, 0, 0, $lw, $lh, imagesx($logo), imagesy($logo));
-        $y += $lh;
     }
-
-    // greetings
-    $y += (int)(58 * $S);
+    $y += $steps['logo'] + $steps['season'];
     promo_text_c($im, "SEASON'S GREETINGS", 24 * $S, 'archivo-wide-800', CHROME, $cx, $y, .25);
-    $ms = 128 * $S;
-    while ($ms > 40 && og_width('Merry Christmas', $ms, 'great-vibes') > $W - 2 * $m - 40) $ms -= 2;
-    $y += (int)($ms * 1.12);
+    $y += $steps['merry'];
     promo_gold_text($im, 'Merry Christmas', $ms, 'great-vibes', $cx, $y);
     $mw = og_width('Merry Christmas', $ms, 'great-vibes');
     promo_sparkle($im, $cx + intdiv($mw, 2) + 10, $y - (int)($ms * .7), (int)($ms * .16));
     promo_sparkle($im, $cx - intdiv($mw, 2) - 6, $y - (int)($ms * .15), (int)($ms * .09), 30);
-    $y += (int)(86 * $S);
+    $y += $steps['prosper'];
     promo_text_c($im, '& A PROSPEROUS NEW YEAR', 30 * $S, 'archivo-wide-800', '#FFFFFF', $cx, $y, .06);
-    $y += (int)(104 * $S);
+    $y += $steps['year'];
     promo_gold_text($im, (string)$year, 92 * $S, 'archivo-wide-900', $cx, $y);
-    $y += (int)(56 * $S);
+    $y += $steps['wish1'];
     promo_text_c($im, 'Wishing you and your family joy, safe journeys and', 22 * $S, 'archivo-600', '#D7D9DD', $cx, $y);
-    $y += (int)(32 * $S);
+    $y += $steps['wish2'];
     promo_text_c($im, 'a prosperous New Year, in advance.', 22 * $S, 'archivo-600', '#D7D9DD', $cx, $y);
+    $y += $steps['thanks'];
+    promo_text_c($im, 'Thank you for trusting us this year', 34 * $S, 'great-vibes', GOLD_HI, $cx, $y);
 
-    // gift line over the car photo
-    if ($hero) {
-        $gy = $photoBottom - (int)(70 * $S);
-        promo_text_c($im, 'Treat yourself this season', 40 * $S, 'great-vibes', GOLD_HI, $cx, $gy - (int)(56 * $S));
-        $line = $hero['title'] . '   ' . naira($hero['price']);
-        $fs = 22 * $S; while ($fs > 12 && og_width($line, $fs, 'archivo-wide-800') > $W - 2 * $m) $fs -= 1;
-        promo_text_c($im, $line, $fs, 'archivo-wide-800', '#FFFFFF', $cx, $gy);
+    // gold garland of baubles hanging from a swag
+    $gy = $y + (int)(34 * $S); $gw = (int)(min($W - 2 * $m, 820) * ($format === 'square' ? .85 : 1));
+    $x0 = $cx - intdiv($gw, 2); $n = 9;
+    $sag = (int)(26 * $S); $prev = null;
+    for ($i = 0; $i <= 60; $i++) {
+        $t = $i / 60; $px = (int)($x0 + $gw * $t); $py = (int)($gy + $sag * 4 * $t * (1 - $t));
+        if ($prev) { imageline($im, $prev[0], $prev[1], $px, $py, og_col($im, GOLD, 30)); imageline($im, $prev[0], $prev[1] + 1, $px, $py + 1, og_col($im, GOLD, 60)); }
+        $prev = [$px, $py];
+    }
+    $cols = [GOLD, '#E4E6EA', '#C98A0C'];
+    for ($i = 1; $i < $n; $i++) {
+        $t = $i / $n; $px = (int)($x0 + $gw * $t); $py = (int)($gy + $sag * 4 * $t * (1 - $t));
+        promo_bauble($im, $px, $py, (int)(($i % 2 ? 14 : 30) * $S), (int)(($i % 2 ? 11 : 15) * $S), $cols[$i % 3]);
     }
 
     // footer
-    $y = $photoBottom + (int)(($format === 'story' ? 80 : 46) * min(1.2, $S));
+    $y = $H - $footerH + (int)(($format === 'story' ? 70 : 40) * min(1.2, $S));
     imagefilledrectangle($im, $cx - 380, $y, $cx - 30, $y + 1, og_col($im, GOLD));
     imagefilledrectangle($im, $cx + 30, $y, $cx + 380, $y + 1, og_col($im, GOLD));
     promo_sparkle($im, $cx, $y, 12);
