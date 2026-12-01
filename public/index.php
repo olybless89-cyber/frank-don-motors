@@ -114,6 +114,11 @@ switch (true) {
         $car['_cover'] = $imgs ? img_src($imgs[0]) : '';
         og_car($car);
 
+    case (bool)preg_match('#^/promo/new-month-(post|square|story)\.png$#', $path, $m):
+        require ROOT . '/app/promo.php';
+        $when = isset($_GET['month']) && preg_match('/^\d{4}-\d{2}$/', $_GET['month']) ? strtotime($_GET['month'] . '-01') : null;
+        promo_new_month($m[1], $when ?: null);
+
     case $path === '/healthz': echo 'ok'; break;
 
     default:

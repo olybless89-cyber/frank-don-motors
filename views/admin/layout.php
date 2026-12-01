@@ -13,6 +13,7 @@ $newCount = (int)db_val("SELECT COUNT(*) FROM enquiries WHERE status = 'new'"); 
     <a href="/admin/cars" class="<?= str_starts_with($cur, '/admin/cars') ? 'active' : '' ?>"><?= icon('car',18) ?>Cars</a>
     <a href="/admin/cars/new"><?= icon('tag',18) ?>Add a car</a>
     <a href="/admin/enquiries" class="<?= str_starts_with($cur, '/admin/enquiries') ? 'active' : '' ?>"><?= icon('chat',18) ?>Enquiries <?php if ($newCount): ?><b class="pill"><?= $newCount ?></b><?php endif; ?></a>
+    <a href="/admin/marketing" class="<?= $cur === '/admin/marketing' ? 'active' : '' ?>"><?= icon('camera',18) ?>Marketing graphics</a>
     <a href="/admin/settings" class="<?= $cur === '/admin/settings' ? 'active' : '' ?>"><?= icon('gear',18) ?>Settings</a>
     <a href="/" target="_blank"><?= icon('expand',18) ?>View website</a>
     <a href="/admin/logout"><?= icon('close',18) ?>Log out</a>

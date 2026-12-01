@@ -121,6 +121,10 @@ switch (true) {
         else db_exec('UPDATE enquiries SET status = ? WHERE id = ?', [in_array(post('status'), ['new', 'contacted', 'closed'], true) ? post('status') : 'new', (int)$m[1]]);
         redirect('/admin/enquiries' . (post('type') ? '?type=' . urlencode(post('type')) : ''));
 
+    case $sub === '/marketing':
+        view('admin/marketing');
+        break;
+
     case $sub === '/settings':
         $keys = ['phone', 'phone2', 'whatsapp', 'email', 'email2', 'address', 'showroom', 'hours_weekday', 'hours_saturday', 'hours_sunday', 'instagram', 'facebook', 'twitter', 'tiktok'];
         if ($method === 'POST') {
