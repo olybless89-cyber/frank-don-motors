@@ -182,3 +182,130 @@ function promo_send(string $png, string $format, string $month): never {
     if (!empty($_GET['download'])) header('Content-Disposition: attachment; filename="FDGLM-Happy-New-Month-' . $month . '-' . $format . '.png"');
     echo $png; exit;
 }
+
+/* ===================== Season's greetings (Christmas + New Year) ===================== */
+
+function promo_bauble($im, int $x, int $topY, int $len, int $r, string $hex): void {
+    $line = og_col($im, GOLD, 40);
+    imagefilledrectangle($im, $x, $topY, $x + 1, $topY + $len, $line);
+    $cy = $topY + $len + $r;
+    imagefilledrectangle($im, $x - (int)($r * .28), $topY + $len - 2, $x + (int)($r * .28), $topY + $len + (int)($r * .25), og_col($im, '#C98A0C'));
+    imagefilledellipse($im, $x, $cy, $r * 2, $r * 2, og_col($im, $hex));
+    imagefilledellipse($im, $x + (int)($r * .1), $cy + (int)($r * .1), (int)($r * 1.6), (int)($r * 1.6), og_col($im, '#000000', 105));
+    imagefilledellipse($im, $x - (int)($r * .35), $cy - (int)($r * .35), (int)($r * .45), (int)($r * .3), og_col($im, '#FFF6D0', 40));
+    imagearc($im, $x, $cy, (int)($r * 1.4), (int)($r * .55), 0, 180, og_col($im, '#FFE9A0', 60));
+}
+
+function promo_snow($im, int $W, int $H, int $n, int $seed): void {
+    mt_srand($seed);
+    for ($i = 0; $i < $n; $i++) {
+        $x = mt_rand(0, $W); $y = mt_rand(0, $H); $r = mt_rand(1, 3);
+        imagefilledellipse($im, $x, $y, $r * 2, $r * 2, og_col($im, mt_rand(0, 3) ? '#FFFFFF' : GOLD_HI, mt_rand(70, 112)));
+    }
+    mt_srand();
+}
+
+function promo_christmas(string $format): never {
+    [$W, $H] = PROMO_FORMATS[$format] ?? PROMO_FORMATS['post'];
+    $year = (int)date('Y') + ((int)date('n') >= 11 ? 1 : 0);
+    $hero = promo_cars(1)[0] ?? null;
+    $key = md5('xmas' . $format . $year . ($hero['id'] ?? '') . ($hero['cover'] ?? '') . setting('phone') . setting('phone2') . 'v3');
+    $cache = og_cache_dir() . "/xmas-$format-$key.png";
+    if (is_file($cache)) promo_send_named(file_get_contents($cache), "FDGLM-Seasons-Greetings-$format");
+
+    $im = imagecreatetruecolor($W, $H);
+    imagealphablending($im, true);
+    imagefill($im, 0, 0, og_col($im, '#000000'));
+    $cx = intdiv($W, 2); $m = 60;
+    $S = match ($format) { 'square' => .8, 'story' => 1.15, default => 1.0 };
+
+    // hero car photo, faded into black, in the lower part of the page
+    $photoTop = (int)($H * ($format === 'square' ? .52 : ($format === 'story' ? .50 : .52)));
+    $photoBottom = $H - (int)(($format === 'story' ? 300 : 190) * min(1, $S));
+    if ($hero && ($src = og_load($hero['cover']))) {
+        $pw = $W; $ph = $photoBottom - $photoTop;
+        $sw = imagesx($src); $sh = imagesy($src); $s = max($pw / $sw, $ph / $sh);
+        $cw = (int)($pw / $s); $ch = (int)($ph / $s);
+        imagecopyresampled($im, $src, 0, $photoTop, (int)(($sw - $cw) / 2), (int)(($sh - $ch) * .5), $pw, $ph, $cw, $ch);
+        imagedestroy($src);
+        // fade top and bottom edges into black, darken overall a touch
+        for ($i = 0; $i < 180; $i++) { $a = (int)(127 * $i / 180); imagefilledrectangle($im, 0, $photoTop + $i, $W, $photoTop + $i, og_col($im, '#000000', $a)); }
+        for ($i = 0; $i < 160; $i++) { $a = (int)(127 * $i / 160); imagefilledrectangle($im, 0, $photoBottom - $i, $W, $photoBottom - $i, og_col($im, '#000000', $a)); }
+        imagefilledrectangle($im, 0, $photoTop, $W, $photoBottom, og_col($im, '#000000', 95));
+    }
+
+    // warm glow + snow + hanging baubles
+    promo_glow($im, $cx, (int)($H * .30), (int)($W * .48), (int)($H * .2));
+    promo_snow($im, $W, $H, (int)(140 * $S), 2026);
+    $b = (int)(26 * $S);
+    promo_bauble($im, 70, 0, (int)(110 * $S), $b, GOLD);
+    promo_bauble($im, 150, 0, (int)(60 * $S), (int)($b * .7), '#E4E6EA');
+    promo_bauble($im, 225, 0, (int)(150 * $S), (int)($b * .85), '#C98A0C');
+    promo_bauble($im, $W - 70, 0, (int)(130 * $S), $b, GOLD);
+    promo_bauble($im, $W - 150, 0, (int)(70 * $S), (int)($b * .75), '#C98A0C');
+    promo_bauble($im, $W - 225, 0, (int)(40 * $S), (int)($b * .6), '#E4E6EA');
+
+    // logo
+    $y = (int)(($format === 'story' ? 170 : 46) * 1);
+    if ($logo = @imagecreatefrompng(PUB . '/assets/img/fdglm-logo-header.png')) {
+        $lh = (int)(165 * $S); $lw = (int)(imagesx($logo) * $lh / imagesy($logo));
+        imagecopyresampled($im, $logo, $cx - intdiv($lw, 2), $y, 0, 0, $lw, $lh, imagesx($logo), imagesy($logo));
+        $y += $lh;
+    }
+
+    // greetings
+    $y += (int)(58 * $S);
+    promo_text_c($im, "SEASON'S GREETINGS", 24 * $S, 'archivo-wide-800', CHROME, $cx, $y, .25);
+    $ms = 128 * $S;
+    while ($ms > 40 && og_width('Merry Christmas', $ms, 'great-vibes') > $W - 2 * $m - 40) $ms -= 2;
+    $y += (int)($ms * 1.12);
+    promo_gold_text($im, 'Merry Christmas', $ms, 'great-vibes', $cx, $y);
+    $mw = og_width('Merry Christmas', $ms, 'great-vibes');
+    promo_sparkle($im, $cx + intdiv($mw, 2) + 10, $y - (int)($ms * .7), (int)($ms * .16));
+    promo_sparkle($im, $cx - intdiv($mw, 2) - 6, $y - (int)($ms * .15), (int)($ms * .09), 30);
+    $y += (int)(86 * $S);
+    promo_text_c($im, '& A PROSPEROUS NEW YEAR', 30 * $S, 'archivo-wide-800', '#FFFFFF', $cx, $y, .06);
+    $y += (int)(104 * $S);
+    promo_gold_text($im, (string)$year, 92 * $S, 'archivo-wide-900', $cx, $y);
+    $y += (int)(56 * $S);
+    promo_text_c($im, 'Wishing you and your family joy, safe journeys and', 22 * $S, 'archivo-600', '#D7D9DD', $cx, $y);
+    $y += (int)(32 * $S);
+    promo_text_c($im, 'a prosperous New Year, in advance.', 22 * $S, 'archivo-600', '#D7D9DD', $cx, $y);
+
+    // gift line over the car photo
+    if ($hero) {
+        $gy = $photoBottom - (int)(70 * $S);
+        promo_text_c($im, 'Treat yourself this season', 40 * $S, 'great-vibes', GOLD_HI, $cx, $gy - (int)(56 * $S));
+        $line = $hero['title'] . '   ' . naira($hero['price']);
+        $fs = 22 * $S; while ($fs > 12 && og_width($line, $fs, 'archivo-wide-800') > $W - 2 * $m) $fs -= 1;
+        promo_text_c($im, $line, $fs, 'archivo-wide-800', '#FFFFFF', $cx, $gy);
+    }
+
+    // footer
+    $y = $photoBottom + (int)(($format === 'story' ? 80 : 46) * min(1.2, $S));
+    imagefilledrectangle($im, $cx - 380, $y, $cx - 30, $y + 1, og_col($im, GOLD));
+    imagefilledrectangle($im, $cx + 30, $y, $cx + 380, $y + 1, og_col($im, GOLD));
+    promo_sparkle($im, $cx, $y, 12);
+    $fs = $format === 'story' ? 30 : ($format === 'square' ? 21 : 25);
+    $y += (int)($fs * 2.2);
+    $line = 'From all of us at Fran Don Global Links Motors Ltd';
+    $lfs = $fs * .9; while ($lfs > 12 && og_width($line, $lfs, 'archivo-600') > $W - 2 * $m) $lfs -= 1;
+    promo_text_c($im, $line, $lfs, 'archivo-600', '#BFC3C9', $cx, $y);
+    $y += (int)($fs * 1.7);
+    $line = 'WhatsApp / Call:  ' . implode('  |  ', array_filter([setting('phone'), setting('phone2')]));
+    $lfs = $fs; while ($lfs > 12 && og_width($line, $lfs, 'archivo-600') > $W - 2 * $m) $lfs -= 1;
+    promo_text_c($im, $line, $lfs, 'archivo-600', '#FFFFFF', $cx, $y);
+    $y += (int)($fs * 1.6);
+    promo_text_c($im, preg_replace('#^https?://#', '', base_url()), $fs * .8, 'archivo-wide-800', GOLD, $cx, $y);
+
+    ob_start(); imagepng($im, null, 6); $png = ob_get_clean(); imagedestroy($im);
+    @file_put_contents($cache, $png);
+    promo_send_named($png, "FDGLM-Seasons-Greetings-$format");
+}
+
+function promo_send_named(string $png, string $name): never {
+    header('Content-Type: image/png');
+    header('Cache-Control: public, max-age=3600');
+    if (!empty($_GET['download'])) header('Content-Disposition: attachment; filename="' . $name . '.png"');
+    echo $png; exit;
+}

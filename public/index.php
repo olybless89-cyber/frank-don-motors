@@ -119,6 +119,10 @@ switch (true) {
         $when = isset($_GET['month']) && preg_match('/^\d{4}-\d{2}$/', $_GET['month']) ? strtotime($_GET['month'] . '-01') : null;
         promo_new_month($m[1], $when ?: null);
 
+    case (bool)preg_match('#^/promo/seasons-greetings-(post|square|story)\.png$#', $path, $m):
+        require ROOT . '/app/promo.php';
+        promo_christmas($m[1]);
+
     case $path === '/healthz': echo 'ok'; break;
 
     default:
