@@ -125,6 +125,20 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
   </div>
 </section>
 
+<?php if (!empty($galleryHome)): ?>
+<section class="section bg-porcelain">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>From the showroom floor</h2><p>Fresh photos and video walkarounds of cars we have in stock right now.</p></div>
+      <a href="/gallery" class="btn btn-outline">Open the gallery</a>
+    </div>
+    <div class="g-grid g-grid-home" data-gallery-grid='<?= e(json_encode(array_map('gallery_item_json', $galleryHome), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>'>
+      <?php foreach ($galleryHome as $i => $g) include VIEWS . '/partials/gallery-tile.php'; ?>
+    </div>
+  </div>
+</section>
+<?php include VIEWS . '/partials/gallery-modal.php'; endif; ?>
+
 <section class="section">
   <div class="wrap">
     <div class="head"><div><h2>What our customers say</h2></div></div>

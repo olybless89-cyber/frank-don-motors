@@ -72,9 +72,14 @@ switch (true) {
                     if ($files['error'][$i] !== 0 || !is_uploaded_file($tmp)) { $errors++; continue; }
                     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
                     if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || filesize($tmp) > 8 * 1024 * 1024) { $errors++; continue; }
-                    [$bin, $mime] = shrink_image($tmp, $mime);
-                    $mid = media_store($mime, $bin);
-                    db_insert('car_images', ['car_id' => $id, 'media_id' => $mid, 'sort' => ++$sort]);
+                    if (s3_configured()) {
+                        try { [$url] = gallery_store_image($tmp, $mime, 1800); db_insert('car_images', ['car_id' => $id, 'src' => $url, 'sort' => ++$sort]); }
+                        catch (Throwable $e) { $errors++; continue; }
+                    } else {
+                        [$bin, $mime] = shrink_image($tmp, $mime);
+                        $mid = media_store($mime, $bin);
+                        db_insert('car_images', ['car_id' => $id, 'media_id' => $mid, 'sort' => ++$sort]);
+                    }
                     $added++;
                 }
             }
@@ -120,6 +125,51 @@ switch (true) {
         if ($m[2] === 'delete') db_exec('DELETE FROM enquiries WHERE id = ?', [(int)$m[1]]);
         else db_exec('UPDATE enquiries SET status = ? WHERE id = ?', [in_array(post('status'), ['new', 'contacted', 'closed'], true) ? post('status') : 'new', (int)$m[1]]);
         redirect('/admin/enquiries' . (post('type') ? '?type=' . urlencode(post('type')) : ''));
+
+    case $sub === '/gallery':
+        $items = gallery_items(null, 500);
+        $cars = db_all("SELECT id, title FROM cars WHERE status <> 'hidden' ORDER BY title");
+        $used = (int)db_val('SELECT COALESCE(SUM(size_bytes),0) FROM gallery');
+        view('admin/gallery', compact('items', 'cars', 'used'));
+        break;
+
+    case $sub === '/gallery/upload' && $method === 'POST':
+        header('Content-Type: application/json');
+        @set_time_limit(900);
+        $meta = ['title' => post('title'), 'caption' => post('caption'), 'car_id' => post('car_id'), 'featured' => post('featured')];
+        try {
+            if (empty($_FILES['file'])) throw new RuntimeException('No file received. It may be larger than the 200 MB limit.');
+            $id = gallery_add_upload($_FILES['file'], $meta);
+            echo json_encode(['ok' => true, 'id' => $id]);
+        } catch (Throwable $e) {
+            http_response_code(422); echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
+        }
+        exit;
+
+    case $sub === '/gallery/link' && $method === 'POST':
+        $info = gallery_parse_link(post('link'));
+        if (!$info) { flash('That link isn\'t a YouTube, TikTok, Instagram or Facebook video link.', 'err'); redirect('/admin/gallery'); }
+        db_insert('gallery', ['kind' => 'embed', 'url' => post('link'), 'embed_url' => $info['embed'], 'provider' => $info['provider'],
+            'poster_url' => $info['poster'], 'title' => mb_substr(post('title'), 0, 160), 'caption' => mb_substr(post('caption'), 0, 600),
+            'car_id' => (int)post('car_id') ?: null, 'featured' => post('featured') ? 1 : 0, 'sort' => time()]);
+        flash(ucfirst($info['provider']) . ' video added to the gallery.');
+        redirect('/admin/gallery');
+
+    case (bool)preg_match('#^/gallery/(\d+)/(update|delete|top)$#', $sub, $m) && $method === 'POST':
+        $gid = (int)$m[1];
+        if ($m[2] === 'delete') { gallery_delete($gid); flash('Removed from the gallery.'); }
+        elseif ($m[2] === 'top') { db_exec('UPDATE gallery SET sort = ? WHERE id = ?', [time(), $gid]); flash('Moved to the top.'); }
+        else {
+            db_update('gallery', ['title' => mb_substr(post('title'), 0, 160), 'caption' => mb_substr(post('caption'), 0, 600),
+                'car_id' => (int)post('car_id') ?: null, 'featured' => post('featured') ? 1 : 0], $gid);
+            flash('Gallery item saved.');
+        }
+        redirect('/admin/gallery#g' . $gid);
+
+    case $sub === '/storage-check':
+        [$ok, $msg] = s3_selftest();
+        flash(($ok ? 'Storage check passed. ' : 'Storage check failed. ') . $msg, $ok ? 'ok' : 'err');
+        redirect('/admin/gallery');
 
     case $sub === '/marketing':
         view('admin/marketing');

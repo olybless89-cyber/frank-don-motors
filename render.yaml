@@ -1,0 +1,28 @@
+# One-click deploy: Render Dashboard > New > Blueprint > pick this repo.
+# Render asks for the values marked sync: false when you create it.
+services:
+  - type: web
+    name: frandongloballinksmotorsltd
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL        # Neon Postgres connection string
+        sync: false
+      - key: S3_ENDPOINT         # Neon Object Storage endpoint
+        sync: false
+      - key: S3_REGION
+        value: eu-central-1
+      - key: S3_BUCKET
+        value: fdglm-media
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@fdglm.com
+      - key: ADMIN_PASSWORD      # first admin login; change it in Admin > Settings afterwards
+        sync: false

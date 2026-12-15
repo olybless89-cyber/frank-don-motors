@@ -24,5 +24,8 @@ $GLOBALS['card_i'] = ($GLOBALS['card_i'] ?? 0) + 1; $lazy = $GLOBALS['card_i'] >
       <span class="plate"><b><?= naira($car['price']) ?></b></span>
       <small><?= e($car['fuel']) ?></small>
     </div>
+    <?php if ($car['status'] !== 'sold'): ?>
+      <a class="btn btn-buy btn-block card-buy" href="<?= e(purchase_link($car)) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 17) ?>Buy now</a>
+    <?php endif; ?>
   </div>
 </article>

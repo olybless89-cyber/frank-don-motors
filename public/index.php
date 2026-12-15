@@ -26,7 +26,8 @@ switch (true) {
             $cats[$c]['cars'] = db_all("SELECT title, slug, price, year FROM cars WHERE status = 'available' AND category = ? ORDER BY featured DESC, price DESC LIMIT 3", [$c]);
         }
         $testimonials = db_all('SELECT * FROM testimonials ORDER BY sort, id');
-        view('home', compact('featured', 'counts', 'cats', 'testimonials', 'stockCount') + ['brands' => brands()]);
+        $galleryHome = gallery_items(null, 8);
+        view('home', compact('featured', 'counts', 'cats', 'testimonials', 'stockCount', 'galleryHome') + ['brands' => brands()]);
         break;
 
     case $path === '/cars':
@@ -44,7 +45,8 @@ switch (true) {
         $images = car_images((int)$car['id']);
         $similar = attach_cover(db_all("SELECT * FROM cars WHERE id <> ? AND status <> 'hidden' AND (category = ? OR brand = ?) ORDER BY featured DESC, id DESC LIMIT 4",
             [$car['id'], $car['category'], $car['brand']]));
-        view('car', compact('car', 'images', 'similar'));
+        $carMedia = gallery_items(null, 24, (int)$car['id']);
+        view('car', compact('car', 'images', 'similar', 'carMedia'));
         break;
 
     case $path === '/enquire' && $method === 'POST':
@@ -64,6 +66,14 @@ switch (true) {
         ]);
         flash($type === 'inspection' ? 'Inspection request received! Our team will call you to confirm the time.' : 'Thank you! Your message has been received. We will get back to you shortly.');
         redirect($back . (str_contains($back, '#') ? '' : '#sent'));
+
+    case $path === '/gallery':
+        $type = in_array($_GET['type'] ?? '', ['photo', 'video'], true) ? $_GET['type'] : '';
+        $items = gallery_items($type ?: null, 300);
+        $counts = ['' => (int)db_val('SELECT COUNT(*) FROM gallery'), 'photo' => (int)db_val("SELECT COUNT(*) FROM gallery WHERE kind = 'image'"),
+            'video' => (int)db_val("SELECT COUNT(*) FROM gallery WHERE kind IN ('video','embed')")];
+        view('gallery', compact('items', 'type', 'counts'));
+        break;
 
     case $path === '/saved':
         view('saved'); break;
@@ -93,7 +103,7 @@ switch (true) {
         header('Content-Type: application/xml');
         $b = base_url();
         echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        foreach (['/', '/cars', '/about', '/contact', '/sell'] as $u) echo "<url><loc>$b$u</loc></url>";
+        foreach (['/', '/cars', '/gallery', '/about', '/contact', '/sell'] as $u) echo "<url><loc>$b$u</loc></url>";
         foreach (db_all("SELECT slug FROM cars WHERE status <> 'hidden'") as $c) echo '<url><loc>' . $b . '/cars/' . e($c['slug']) . '</loc></url>';
         echo '</urlset>';
         break;

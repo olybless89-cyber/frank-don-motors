@@ -34,6 +34,15 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
           <?php endif; ?>
         </div>
 
+        <?php if (!empty($carMedia)): ?>
+          <div class="panel">
+            <h2>Videos and photos of this car</h2>
+            <div class="g-grid g-grid-sm" data-gallery-grid='<?= e(json_encode(array_map('gallery_item_json', $carMedia), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>'>
+              <?php foreach ($carMedia as $i => $g) include VIEWS . '/partials/gallery-tile.php'; ?>
+            </div>
+          </div>
+        <?php endif; ?>
+
         <div class="panel">
           <h2>Specifications</h2>
           <dl class="spec-table">
@@ -74,7 +83,10 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
           </div>
           <p class="where"><?= icon('pin', 17) ?>At <?= e($car['location'] ?: setting('showroom')) ?></p>
           <div class="stack">
-            <a href="<?= e(wa_link($waText)) ?>" target="_blank" rel="noopener" class="btn btn-wa btn-block btn-lg"><?= icon('whatsapp', 19) ?>Ask about this car</a>
+            <?php if ($car['status'] !== 'sold'): ?>
+              <a href="<?= e(purchase_link($car)) ?>" target="_blank" rel="noopener" class="btn btn-buy btn-block btn-lg"><?= icon('whatsapp', 20) ?>Buy now on WhatsApp</a>
+            <?php endif; ?>
+            <a href="<?= e(wa_link($waText)) ?>" target="_blank" rel="noopener" class="btn btn-wa btn-block"><?= icon('chat', 18) ?>Ask a question</a>
             <a href="#book" class="btn btn-primary btn-block"><?= icon('calendar', 18) ?>Book an inspection</a>
             <a href="<?= e(tel(setting('phone'))) ?>" class="btn btn-outline btn-block"><?= icon('phone', 18) ?>Call <?= e(setting('phone')) ?></a>
           </div>
@@ -122,5 +134,10 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
 
 <div class="mobile-cta">
   <a href="<?= e(tel(setting('phone'))) ?>" class="btn btn-outline"><?= icon('phone', 18) ?>Call</a>
-  <a href="<?= e(wa_link($waText)) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('whatsapp', 18) ?>WhatsApp</a>
+  <?php if ($car['status'] !== 'sold'): ?>
+    <a href="<?= e(purchase_link($car)) ?>" target="_blank" rel="noopener" class="btn btn-buy"><?= icon('whatsapp', 18) ?>Buy now</a>
+  <?php else: ?>
+    <a href="<?= e(wa_link($waText)) ?>" target="_blank" rel="noopener" class="btn btn-wa"><?= icon('whatsapp', 18) ?>WhatsApp</a>
+  <?php endif; ?>
 </div>
+<?php if (!empty($carMedia)) include VIEWS . '/partials/gallery-modal.php'; ?>

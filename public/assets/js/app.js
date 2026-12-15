@@ -119,6 +119,48 @@
     setActive(0);
   }
 
+  // gallery viewer (photos, uploaded videos, YouTube/TikTok/Instagram/Facebook)
+  const gModal = document.querySelector('[data-g-modal]');
+  if (gModal) {
+    const stage = gModal.querySelector('[data-g-stage]'), info = gModal.querySelector('[data-g-info]');
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const WA = '<svg class="ic" width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.8 15.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.9-1.7-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>';
+    let items = [], idx = 0;
+    const waNumber = (document.querySelector('.wa-float')?.getAttribute('href') || '').split('?')[0];
+    const show = (n) => {
+      idx = (n + items.length) % items.length;
+      const it = items[idx];
+      stage.innerHTML = '';
+      if (it.kind === 'image') stage.innerHTML = `<img src="${esc(it.url)}" alt="${esc(it.title || 'Gallery photo')}">`;
+      else if (it.kind === 'video') stage.innerHTML = `<video src="${esc(it.url)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} controls autoplay playsinline></video>`;
+      else stage.innerHTML = `<iframe src="${esc(it.embed)}" class="${/youtube|facebook/.test(it.embed) ? 'wide' : ''}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(it.title || 'Video')}"></iframe>`;
+      const car = it.car;
+      const enquire = waNumber + '?text=' + encodeURIComponent('Hello FDGLM, I saw this in your gallery and I am interested: ' + (it.title || '') + ' ' + location.href);
+      info.innerHTML = `<div><h3>${esc(it.title || (car ? car.title : ''))}</h3>${it.caption ? `<p>${esc(it.caption)}</p>` : ''}${car ? `<p><b style="color:#FFD45A">${esc(car.price)}</b></p>` : ''}<span class="g-pos">${idx + 1} of ${items.length}</span></div>
+        <div class="g-actions">${car ? `<a class="btn btn-buy" href="${esc(car.buy)}" target="_blank" rel="noopener">${WA}Buy on WhatsApp</a><a class="btn btn-ghost" href="/cars/${esc(car.slug)}">View car</a>` : `<a class="btn btn-buy" href="${esc(enquire)}" target="_blank" rel="noopener">${WA}Enquire on WhatsApp</a>`}</div>`;
+      gModal.querySelectorAll('.g-nav').forEach(b => b.hidden = items.length < 2);
+    };
+    const close = () => { stage.innerHTML = ''; gModal.hidden = true; document.body.style.overflow = ''; };
+    document.querySelectorAll('[data-gallery-grid]').forEach(grid => {
+      const data = JSON.parse(grid.dataset.galleryGrid || '[]');
+      grid.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => {
+        items = data; gModal.hidden = false; document.body.style.overflow = 'hidden'; show(+btn.dataset.open);
+        gModal.querySelector('[data-g-close]').focus();
+      }));
+    });
+    gModal.querySelector('[data-g-close]').addEventListener('click', close);
+    gModal.querySelector('[data-g-prev]').addEventListener('click', () => show(idx - 1));
+    gModal.querySelector('[data-g-next]').addEventListener('click', () => show(idx + 1));
+    gModal.addEventListener('click', (e) => { if (e.target === gModal || e.target === stage) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (gModal.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(idx + 1); else if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    let x0 = null;
+    stage.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+    stage.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50 && items[idx].kind === 'image') show(idx + (d < 0 ? 1 : -1)); x0 = null; });
+  }
+
   // payment estimator
   const c = document.querySelector('[data-calc]');
   if (c) {

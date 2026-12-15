@@ -5,7 +5,7 @@ $ogImage = base_url() . '/assets/img/og-fdglm.png';
 $ogAlt = 'Fran Don Global Links Motors Ltd (FDGLM) logo';
 $cur = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') ?: '/';
 $isHome = $cur === '/';
-$nav = ['/cars' => 'Cars for sale', '/sell' => 'Sell or swap', '/about' => 'About', '/contact' => 'Contact'];
+$nav = ['/cars' => 'Cars for sale', '/gallery' => 'Gallery', '/sell' => 'Sell or swap', '/about' => 'About', '/contact' => 'Contact'];
 $flash = flash();
 $bodyClass = trim(($isHome ? 'is-home ' : '') . ($bodyClass ?? ''));
 $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd', 'alternateName' => 'FDGLM',
@@ -42,7 +42,7 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=21">
+<link rel="stylesheet" href="/assets/css/style.css?v=24">
 <script type="application/ld+json"><?= json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?= $head ?? '' ?>
 </head>
@@ -91,7 +91,7 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
     </div>
     <div>
       <h4>Company</h4>
-      <a href="/about">About us</a><a href="/sell">Sell or swap your car</a><a href="/contact#inspection">Book an inspection</a><a href="/contact">Contact</a>
+      <a href="/about">About us</a><a href="/gallery">Gallery</a><a href="/sell">Sell or swap your car</a><a href="/contact#inspection">Book an inspection</a><a href="/contact">Contact</a>
     </div>
     <div>
       <h4>Showroom</h4>
@@ -117,6 +117,6 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
   <a href="<?= e(tel(setting('phone'))) ?>"><?= icon('phone', 22) ?><span>Call</span></a>
 </nav>
 
-<script src="/assets/js/app.js?v=16"></script>
+<script src="/assets/js/app.js?v=23"></script>
 </body>
 </html>

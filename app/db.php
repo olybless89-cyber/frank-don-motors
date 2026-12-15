@@ -72,6 +72,9 @@ function migrate(PDO $pdo): void {
         "CREATE TABLE IF NOT EXISTS enquiries (id $PK, type VARCHAR(20) NOT NULL, car_id INTEGER, name VARCHAR(160), email VARCHAR(190), phone VARCHAR(60),
             subject VARCHAR(200), message TEXT, preferred_date VARCHAR(40), status VARCHAR(20) DEFAULT 'new', created_at $TS)",
         "CREATE TABLE IF NOT EXISTS testimonials (id $PK, quote TEXT, name VARCHAR(120), city VARCHAR(80), sort INTEGER DEFAULT 0)",
+        "CREATE TABLE IF NOT EXISTS gallery (id $PK, kind VARCHAR(10) NOT NULL, title VARCHAR(160), caption TEXT, car_id INTEGER,
+            url TEXT, storage_key TEXT, poster_url TEXT, poster_key TEXT, embed_url TEXT, provider VARCHAR(20), mime VARCHAR(60),
+            size_bytes $BIG, duration INTEGER, width INTEGER, height INTEGER, featured INTEGER DEFAULT 0, sort $BIG DEFAULT 0, created_at $TS)",
     ];
     foreach ($stmts as $sql) $pdo->exec($sql);
 

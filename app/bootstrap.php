@@ -18,6 +18,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';
+require __DIR__ . '/gallery.php';
 
 const CATEGORIES = ['Sedan' => 'Sedans', 'SUV' => 'SUVs', 'Luxury' => 'Luxury', 'Commercial' => 'Commercial'];
 const CONDITIONS = ['Foreign-Used', 'Brand New', 'Nigerian-Used'];
