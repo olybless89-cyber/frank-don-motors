@@ -2,6 +2,15 @@
 declare(strict_types=1);
 require dirname(__DIR__) . '/app/bootstrap.php';
 
+set_exception_handler(function (Throwable $e) {
+    error_log('FDGLM error: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) { http_response_code(500); header('Content-Type: text/html; charset=utf-8'); }
+    echo '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>We will be right back</title>'
+       . '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#ddd;font-family:system-ui;text-align:center;padding:2rem">'
+       . '<div><h1 style="color:#F2B53A">We will be right back</h1><p>The site is having a brief problem. Please try again in a minute, or chat with us on WhatsApp.</p>'
+       . (getenv('APP_DEBUG') ? '<pre style="text-align:left;white-space:pre-wrap;color:#f88">' . htmlspecialchars($e->getMessage()) . '</pre>' : '') . '</div></body>';
+});
+
 $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/') ?: '/';
 $method = $_SERVER['REQUEST_METHOD'];
 

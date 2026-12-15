@@ -9,6 +9,10 @@ function db(): PDO {
     if ($url && preg_match('#^postgres(ql)?://#', $url)) {
         $u = parse_url($url);
         $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $u['host'], $u['port'] ?? 5432, ltrim($u['path'], '/'));
+        parse_str($u['query'] ?? '', $q);
+        $dsn .= ';sslmode=' . ($q['sslmode'] ?? (in_array($u['host'], ['localhost', '127.0.0.1'], true) ? 'disable' : 'require'));
+        // Neon/pgbouncer pooling: avoid named server-side prepared statements.
+        $opts[PDO::PGSQL_ATTR_DISABLE_PREPARES] = true;
         $pdo = new PDO($dsn, urldecode($u['user'] ?? ''), urldecode($u['pass'] ?? ''), $opts);
     } else {
         $dir = getenv('DATA_DIR') ?: ROOT . '/data';
