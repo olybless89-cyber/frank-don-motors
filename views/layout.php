@@ -1,7 +1,7 @@
 <?php
 $title = $title ?? 'Fran Don Global Links Motors Ltd | Foreign-used and brand new cars in Lagos';
 $desc = $desc ?? "Fran Don Global Links Motors Ltd (FDGLM) sells inspected foreign-used (Tokunbo) and brand new Toyota, Lexus, Mercedes-Benz, Land Rover and Ford vehicles from our Lekki showroom, with delivery across Nigeria.";
-$ogImage = base_url() . '/assets/img/og-fdglm.png';
+$ogImage = base_url() . '/assets/img/og-fdglm.jpg?v=2';
 $ogAlt = 'Fran Don Global Links Motors Ltd (FDGLM) logo';
 $cur = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') ?: '/';
 $isHome = $cur === '/';
@@ -28,9 +28,9 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <meta property="og:locale" content="en_NG">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:secure_url" content="<?= e($ogImage) ?>">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1254">
-<meta property="og:image:height" content="1254">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="<?= e($ogAlt) ?>">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="<?= e($title) ?>">
