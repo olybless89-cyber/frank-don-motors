@@ -597,3 +597,5 @@ p{margin:0 0 1em}
 .g-info>div:first-child{display:flex;flex-direction:column;gap:.15rem}
 .g-info .g-pos{order:-1}
 @media (max-width:640px){.g-cap{flex-direction:column;align-items:flex-start;gap:.15rem}}
+.form-note{margin:-2px 0 0;font-size:13.5px;color:var(--muted,#6b6b6b)}
+.form .btn-wa svg{flex:none}

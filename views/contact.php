@@ -19,7 +19,8 @@
         <div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
         <div class="two"><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Subject (optional)<input name="subject"></label></div>
         <label>Message<textarea name="message" rows="5" required></textarea></label>
-        <button class="btn btn-primary btn-lg">Send message</button>
+        <button class="btn btn-wa btn-lg"><?= icon('whatsapp', 18) ?>Send on WhatsApp</button>
+        <p class="form-note">This opens WhatsApp with your message ready to send.</p>
       </form>
       <form method="post" action="/enquire" class="form" data-pane="inspection" id="inspection" hidden>
         <?= csrf_field() ?><input type="hidden" name="type" value="inspection"><input type="hidden" name="back" value="/contact">
@@ -29,7 +30,8 @@
         <div class="two"><label>Date<input name="date" type="date" min="<?= date('Y-m-d') ?>"></label>
           <label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
         <label>Which cars would you like to see?<textarea name="message" rows="4"></textarea></label>
-        <button class="btn btn-primary btn-lg">Book inspection</button>
+        <button class="btn btn-wa btn-lg"><?= icon('whatsapp', 18) ?>Book on WhatsApp</button>
+        <p class="form-note">This opens WhatsApp with your booking ready to send.</p>
       </form>
       <div class="wa-box">
         <div><strong>Prefer WhatsApp?</strong><p>Chat with our team directly for a faster response.</p></div>

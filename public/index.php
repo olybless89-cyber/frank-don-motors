@@ -79,8 +79,24 @@ switch (true) {
             'phone' => mb_substr($phone, 0, 60), 'subject' => mb_substr(post('subject', ucfirst($type) . ' enquiry'), 0, 200), 'message' => mb_substr($msg, 0, 5000),
             'preferred_date' => mb_substr(trim(post('date') . ' ' . post('time')), 0, 40),
         ]);
-        flash($type === 'inspection' ? 'Inspection request received! Our team will call you to confirm the time.' : 'Thank you! Your message has been received. We will get back to you shortly.');
-        redirect($back . (str_contains($back, '#') ? '' : '#sent'));
+        // Send the visitor straight to WhatsApp with everything they typed, ready to send.
+        $car = (int)post('car_id') ? db_one('SELECT title, slug, price FROM cars WHERE id = ?', [(int)post('car_id')]) : null;
+        $lines = match ($type) {
+            'inspection' => ['Hello FDGLM, I would like to book an inspection.'],
+            'sell' => ['Hello FDGLM, I would like to sell or swap my car.'],
+            default => ['Hello FDGLM, ' . (post('subject') !== '' ? 'regarding: ' . post('subject') . '.' : 'I have an enquiry.')],
+        };
+        if ($car) $lines[] = 'Car: ' . $car['title'] . ' (' . naira($car['price']) . ')';
+        $lines[] = 'Name: ' . $name;
+        $lines[] = 'Phone: ' . $phone;
+        if (post('email') !== '') $lines[] = 'Email: ' . post('email');
+        if ($type === 'inspection') {
+            $d = post('date'); $ts = $d !== '' ? strtotime($d) : false;
+            $lines[] = 'Preferred time: ' . trim(($ts ? date('l, j F Y', $ts) : 'Any day') . ', ' . post('time', 'Morning'), ', ');
+        }
+        if ($msg !== '') $lines[] = $type === 'inspection' ? (post('car_id') ? 'Questions: ' : 'Cars to see: ') . $msg : "\n" . $msg;
+        if ($car) $lines[] = base_url() . '/cars/' . $car['slug'];
+        redirect(wa_link(implode("\n", $lines)));
 
     case $path === '/gallery':
         $type = in_array($_GET['type'] ?? '', ['photo', 'video'], true) ? $_GET['type'] : '';

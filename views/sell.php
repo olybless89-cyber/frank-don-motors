@@ -18,7 +18,8 @@
         <div class="two"><label>Mileage<input name="mileage" placeholder="e.g. 80,000 km"></label><label>Asking price (₦)<input name="asking" placeholder="e.g. 12,000,000"></label></div>
         <label class="check"><input type="checkbox" name="swap" value="1"> I'd like to swap it for one of your cars</label>
         <label>Anything else we should know?<textarea name="message" rows="4" placeholder="Condition, documents, location"></textarea></label>
-        <button class="btn btn-primary btn-lg">Get my valuation</button>
+        <button class="btn btn-wa btn-lg"><?= icon('whatsapp', 18) ?>Send on WhatsApp</button>
+        <p class="form-note">This opens WhatsApp with your car details ready to send.</p>
       </form>
     </div>
     <div class="info-list">

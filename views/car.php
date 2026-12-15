@@ -112,7 +112,8 @@ $specs = [['calendar', 'Year', $car['year']], ['tag', 'Brand', $car['brand']], [
               <label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
             </div>
             <label>Questions (optional)<textarea name="message" rows="3"></textarea></label>
-            <button class="btn btn-primary btn-block">Book inspection</button>
+            <button class="btn btn-wa btn-block"><?= icon('whatsapp', 18) ?>Book on WhatsApp</button>
+            <p class="form-note">This opens WhatsApp with your booking ready to send.</p>
           </form>
         </div>
       </aside>
