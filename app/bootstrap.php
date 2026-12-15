@@ -94,3 +94,21 @@ function search_cars(array $f, int $limit = 12, int $offset = 0, ?int &$total = 
     return attach_cover(db_all("SELECT * FROM cars WHERE $where ORDER BY $order LIMIT $limit OFFSET $offset", $p));
 }
 function brands(): array { return array_column(db_all("SELECT DISTINCT brand FROM cars WHERE status <> 'hidden' ORDER BY brand"), 'brand'); }
+
+
+/** Social profiles that have a link set in Admin › Settings, in display order. */
+function social_links(): array {
+    $out = [];
+    foreach (['tiktok' => 'TikTok', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'twitter' => 'X'] as $k => $label)
+        if (($u = setting($k)) !== '') $out[$k] = ['label' => $label, 'url' => $u];
+    return $out;
+}
+function social_icon(string $k, int $s = 18): string {
+    $p = [
+        'tiktok' => '<path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48Z"/>',
+        'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>',
+        'facebook' => '<path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.87.25-1.46 1.5-1.46h1.6V4.36A21 21 0 0 0 14.27 4.2c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/>',
+        'twitter' => '<path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58l11.09 14.47Z"/>',
+    ][$k] ?? '';
+    return '<svg width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $p . '</svg>';
+}

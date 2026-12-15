@@ -85,6 +85,6 @@ return [
     'hours_saturday' => 'Saturday: 9AM - 5PM',
     'hours_sunday' => 'Sunday: Closed',
     'showroom' => 'FDGLM Showroom, Lekki, Lagos',
-    'instagram' => '', 'facebook' => '', 'twitter' => '', 'tiktok' => '',
+    'instagram' => 'https://www.instagram.com/frandonmotorsltd', 'facebook' => 'https://www.facebook.com/p/Fran-Don-motors-61579565910710/', 'twitter' => '', 'tiktok' => 'https://www.tiktok.com/@frandonmotorsltd',
   ],
 ];

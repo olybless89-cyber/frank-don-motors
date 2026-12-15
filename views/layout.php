@@ -11,7 +11,7 @@ $bodyClass = trim(($isHome ? 'is-home ' : '') . ($bodyClass ?? ''));
 $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd', 'alternateName' => 'FDGLM',
   'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => base_url() . '/assets/img/og-fdglm.png', 'logo' => base_url() . '/assets/img/og-fdglm.png',
   'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Lagos', 'addressCountry' => 'NG'],
-  'openingHours' => ['Mo-Fr 08:00-18:00', 'Sa 09:00-17:00']];
+  'openingHours' => ['Mo-Fr 08:00-18:00', 'Sa 09:00-17:00'], 'sameAs' => array_values(array_column(social_links(), 'url'))];
 ?><!doctype html>
 <html lang="en-NG">
 <head>
@@ -42,12 +42,25 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=25">
+<link rel="stylesheet" href="/assets/css/style.css?v=26">
 <script type="application/ld+json"><?= json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?= $head ?? '' ?>
 </head>
 <body class="<?= e($bodyClass) ?>">
 <a href="#main" class="sr">Skip to content</a>
+<?php $socials = social_links(); if ($socials): ?>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p class="topbar-note"><?= icon('pin', 15) ?><?= e(setting('showroom')) ?><span class="topbar-sep" aria-hidden="true"></span><?= icon('clock', 15) ?><?= e(str_replace(['Monday - Friday: ', 'Saturday: '], ['Mon–Fri ', 'Sat '], setting('hours_weekday'))) ?></p>
+    <nav class="topbar-social" aria-label="Follow us on social media">
+      <span>Follow us</span>
+      <?php foreach ($socials as $k => $sl): ?>
+        <a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener" class="soc soc-<?= $k ?>" aria-label="FDGLM on <?= e($sl['label']) ?>" title="<?= e($sl['label']) ?>"><?= social_icon($k, 17) ?><b><?= e($sl['label']) ?></b></a>
+      <?php endforeach; ?>
+    </nav>
+  </div>
+</div>
+<?php endif; ?>
 <header class="header" id="top" data-header>
   <div class="wrap header-in">
     <a href="/" class="logo" aria-label="Fran Don Global Links Motors Ltd, home">
@@ -80,9 +93,9 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
       <p>Inspected foreign-used and brand new vehicles, sold with clear paperwork from our Lekki showroom and delivered anywhere in Nigeria.</p>
       <div class="socials">
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?>WhatsApp</a>
-        <?php foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'twitter' => 'X', 'tiktok' => 'TikTok'] as $k => $l): if (setting($k)): ?>
-          <a href="<?= e(setting($k)) ?>" target="_blank" rel="noopener"><?= $l ?></a>
-        <?php endif; endforeach; ?>
+        <?php foreach (social_links() as $k => $sl): ?>
+          <a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener"><?= social_icon($k, 16) ?><?= e($sl['label']) ?></a>
+        <?php endforeach; ?>
       </div>
     </div>
     <div>
