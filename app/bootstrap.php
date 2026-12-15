@@ -5,6 +5,11 @@ define('ROOT', dirname(__DIR__));
 define('PUB', ROOT . '/public');
 define('VIEWS', ROOT . '/views');
 
+// cPanel hosting: settings live in config.php (written by the installer) instead of environment variables.
+if (is_file(ROOT . '/config.php')) {
+    foreach ((array)require ROOT . '/config.php' as $k => $v) if ($v !== null && $v !== '' && getenv($k) === false) putenv("$k=$v");
+}
+
 ini_set('display_errors', getenv('APP_DEBUG') ? '1' : '0');
 error_reporting(E_ALL);
 date_default_timezone_set('Africa/Lagos');
@@ -76,7 +81,7 @@ function search_cars(array $f, int $limit = 12, int $offset = 0, ?int &$total = 
     if (!empty($f['q'])) { $w[] = '(LOWER(title) LIKE ? OR LOWER(brand) LIKE ? OR LOWER(description) LIKE ?)'; $q = '%' . strtolower($f['q']) . '%'; array_push($p, $q, $q, $q); }
     if (!empty($f['category'])) { $w[] = 'category = ?'; $p[] = $f['category']; }
     if (!empty($f['brand'])) { $w[] = 'brand = ?'; $p[] = $f['brand']; }
-    if (!empty($f['condition'])) { $w[] = 'condition = ?'; $p[] = $f['condition']; }
+    if (!empty($f['condition'])) { $w[] = '"condition" = ?'; $p[] = $f['condition']; }
     if (!empty($f['min'])) { $w[] = 'price >= ?'; $p[] = (int)$f['min']; }
     if (!empty($f['max'])) { $w[] = 'price <= ?'; $p[] = (int)$f['max']; }
     if (!empty($f['year_from'])) { $w[] = 'year >= ?'; $p[] = (int)$f['year_from']; }

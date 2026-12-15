@@ -17,6 +17,12 @@ $method = $_SERVER['REQUEST_METHOD'];
 // Built-in server: serve static files directly
 if (PHP_SAPI === 'cli-server' && $path !== '/' && is_file(__DIR__ . $path)) return false;
 
+require_once ROOT . '/app/install.php';
+if (install_needed()) {
+    if ($path === '/install') install_run();
+    if (!str_starts_with($path, '/assets/')) redirect('/install');
+}
+
 if (str_starts_with($path, '/admin')) { require ROOT . '/app/admin.php'; exit; }
 
 switch (true) {
@@ -48,7 +54,7 @@ switch (true) {
         break;
 
     case (bool)preg_match('#^/cars/([a-z0-9-]+)$#', $path, $m):
-        $car = db_one("SELECT * FROM cars WHERE (slug = ? OR CAST(id AS VARCHAR(20)) = ?) AND status <> 'hidden'", [$m[1], $m[1]]);
+        $car = db_one("SELECT * FROM cars WHERE (slug = ? OR id = ?) AND status <> 'hidden'", [$m[1], ctype_digit($m[1]) ? (int)$m[1] : 0]);
         if (!$car) { http_response_code(404); view('404'); break; }
         db_exec('UPDATE cars SET views = views + 1 WHERE id = ?', [$car['id']]);
         $images = car_images((int)$car['id']);

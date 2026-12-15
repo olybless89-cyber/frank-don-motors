@@ -1,6 +1,6 @@
 <?php
 // Inventory and content captured from frandongloballinksmotors.com.ng
-const SUPA = 'https://hiolhgupbuibdjvazoel.supabase.co/storage/v1/object/public/car-images/cars/';
+defined('SUPA') || define('SUPA', 'https://hiolhgupbuibdjvazoel.supabase.co/storage/v1/object/public/car-images/cars/');
 
 return [
   'hero' => 'https://frandongloballinksmotors.com.ng/assets/hero-dealership-93RETL5r.jpg',

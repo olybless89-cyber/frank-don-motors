@@ -91,3 +91,36 @@ function s3_selftest(): array {
     s3_delete($key); @unlink($tmp);
     return [$ok, $ok ? 'Upload, public read and delete all worked.' : 'Upload worked but the file could not be read back from ' . $url];
 }
+
+/* ---------- Storage used by the site: object storage when configured, otherwise the server's own disk ---------- */
+
+function local_media_dir(): string { return getenv('MEDIA_DIR') ?: PUB . '/uploads'; }
+
+/** Save a file under $key and return its public URL. */
+function store_put(string $key, string $file, string $mime): string {
+    if (s3_configured()) return s3_put_file($key, $file, $mime);
+    $dest = local_media_dir() . '/' . $key;
+    if (!is_dir(dirname($dest)) && !@mkdir(dirname($dest), 0755, true)) throw new RuntimeException('The uploads folder is not writable. Set public/uploads to permission 755.');
+    if (!(is_uploaded_file($file) ? move_uploaded_file($file, $dest) : copy($file, $dest))) throw new RuntimeException('Could not save the file on the server. Check free disk space.');
+    @chmod($dest, 0644);
+    return '/uploads/' . $key;
+}
+function store_delete(?string $key): void {
+    if (!$key) return;
+    if (s3_configured()) { s3_delete($key); return; }
+    if (!str_contains($key, '..')) @unlink(local_media_dir() . '/' . $key);
+}
+function store_label(): string { return s3_configured() ? 'object storage' : 'the server disk (public/uploads)'; }
+
+function store_selftest(): array {
+    if (s3_configured()) return s3_selftest();
+    $f = tempnam(sys_get_temp_dir(), 'st'); file_put_contents($f, 'fdglm-ok');
+    try {
+        $url = store_put('gallery/.selftest.txt', $f, 'text/plain');
+        $ok = @file_get_contents(local_media_dir() . '/gallery/.selftest.txt') === 'fdglm-ok';
+        store_delete('gallery/.selftest.txt');
+        $limit = ini_get('upload_max_filesize') . ' per file, ' . ini_get('post_max_size') . ' per request';
+        $free = @disk_free_space(local_media_dir());
+        return [$ok, ($ok ? 'Uploads are saved on the server.' : 'Could not read the test file back.') . " Upload limit: $limit." . ($free ? ' Free space: ' . round($free / 1073741824, 1) . ' GB.' : '')];
+    } catch (Throwable $e) { return [false, $e->getMessage()]; } finally { @unlink($f); }
+}

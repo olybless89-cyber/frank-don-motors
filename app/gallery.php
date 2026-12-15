@@ -1,5 +1,5 @@
 <?php
-/** Gallery: photos and videos stored in Neon Object Storage, plus YouTube/TikTok/Instagram/Facebook links. */
+/** Gallery: photos and videos (server disk or object storage), plus YouTube/TikTok/Instagram/Facebook links. */
 declare(strict_types=1);
 require_once __DIR__ . '/storage.php';
 
@@ -26,6 +26,7 @@ function gallery_items(?string $type = null, int $limit = 200, ?int $carId = nul
 function gallery_key(string $ext): string { return 'gallery/' . date('Y/m/') . bin2hex(random_bytes(8)) . '.' . $ext; }
 
 function ffmpeg_bin(string $name): ?string {
+    if (!function_exists('shell_exec') || in_array('shell_exec', array_map('trim', explode(',', (string)ini_get('disable_functions'))), true)) return null;
     foreach (["/usr/bin/$name", "/usr/local/bin/$name"] as $b) if (is_executable($b)) return $b;
     return null;
 }
@@ -39,12 +40,9 @@ function gallery_store_image(string $tmp, string $mime, int $max = 2000): array 
         if ($w > $max) { $nh = (int)round($h * $max / $w); $o = imagecreatetruecolor($max, $nh); imagecopyresampled($o, $im, 0, 0, 0, 0, $max, $nh, $w, $h); imagedestroy($im); $im = $o; }
         ob_start(); imagejpeg($im, null, 85); $bin = ob_get_clean(); imagedestroy($im); $mime = 'image/jpeg';
     }
-    if (s3_configured()) {
-        $f = tempnam(sys_get_temp_dir(), 'gi'); file_put_contents($f, $bin);
-        $key = gallery_key('jpg');
-        try { return [s3_put_file($key, $f, $mime), $key]; } finally { @unlink($f); }
-    }
-    return ['/media/' . media_store($mime, $bin), null];
+    $f = tempnam(sys_get_temp_dir(), 'gi'); file_put_contents($f, $bin);
+    $key = gallery_key($mime === 'image/jpeg' ? 'jpg' : (GALLERY_IMAGE_TYPES[$mime] ?? 'jpg'));
+    try { return [store_put($key, $f, $mime), $key]; } finally { @unlink($f); }
 }
 
 /** Handle one uploaded file. Returns the new gallery row id or throws with a friendly message. */
@@ -66,7 +64,6 @@ function gallery_add_upload(array $file, array $meta): int {
         return db_insert('gallery', $row + ['kind' => 'image', 'url' => $url, 'storage_key' => $key, 'poster_url' => $url]);
     }
     if (isset(GALLERY_VIDEO_TYPES[$mime]) || str_starts_with($mime, 'video/')) {
-        if (!s3_configured()) throw new RuntimeException('Video uploads need the media storage to be connected (S3 settings on the server).');
         if ($size > GALLERY_MAX_VIDEO) throw new RuntimeException("{$file['name']} is over 200 MB. Trim it or export at 1080p, then upload again.");
         $ext = GALLERY_VIDEO_TYPES[$mime] ?? 'mp4';
         $duration = null; $posterUrl = null; $posterKey = null; $w = null; $h = null;
@@ -81,12 +78,18 @@ function gallery_add_upload(array $file, array $meta): int {
             shell_exec(escapeshellarg($ff) . " -y -ss $at -i " . escapeshellarg($tmp) . ' -frames:v 1 -vf "scale=1280:-2" -q:v 4 ' . escapeshellarg($jpg) . ' 2>/dev/null');
             if (is_file($jpg) && filesize($jpg) > 500) {
                 $posterKey = gallery_key('jpg');
-                try { $posterUrl = s3_put_file($posterKey, $jpg, 'image/jpeg'); } catch (Throwable) { $posterKey = null; }
+                try { $posterUrl = store_put($posterKey, $jpg, 'image/jpeg'); } catch (Throwable) { $posterKey = null; }
             }
             @unlink($jpg);
         }
+        // No ffmpeg on the server (usual on cPanel): use the frame and length the admin's browser captured.
+        if (!$posterUrl && !empty($meta['poster']['tmp_name']) && is_uploaded_file($meta['poster']['tmp_name'])) {
+            try { [$posterUrl, $posterKey] = gallery_store_image($meta['poster']['tmp_name'], 'image/jpeg', 1280); } catch (Throwable) {}
+        }
+        $duration ??= ($meta['duration'] ?? 0) > 0 ? (int)round((float)$meta['duration']) : null;
+        $w ??= (int)($meta['width'] ?? 0) ?: null; $h ??= (int)($meta['height'] ?? 0) ?: null;
         $key = gallery_key($ext);
-        $url = s3_put_file($key, $tmp, $mime === 'video/quicktime' ? 'video/mp4' : $mime);
+        $url = store_put($key, $tmp, $mime === 'video/quicktime' ? 'video/mp4' : $mime);
         return db_insert('gallery', $row + ['kind' => 'video', 'url' => $url, 'storage_key' => $key, 'poster_url' => $posterUrl,
             'poster_key' => $posterKey, 'duration' => $duration, 'width' => $w, 'height' => $h]);
     }
@@ -110,7 +113,7 @@ function gallery_parse_link(string $url): ?array {
 function gallery_delete(int $id): void {
     $g = db_one('SELECT * FROM gallery WHERE id = ?', [$id]);
     if (!$g) return;
-    foreach (['storage_key', 'poster_key'] as $k) if (!empty($g[$k]) && s3_configured()) s3_delete($g[$k]);
+    foreach (['storage_key', 'poster_key'] as $k) if (!empty($g[$k])) store_delete($g[$k]);
     if (preg_match('#^/media/(\d+)$#', (string)$g['url'], $m)) db_exec('DELETE FROM media WHERE id = ?', [(int)$m[1]]);
     db_exec('DELETE FROM gallery WHERE id = ?', [$id]);
 }

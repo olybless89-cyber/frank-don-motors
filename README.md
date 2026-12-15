@@ -1,3 +1,5 @@
+> **cPanel hosting:** see [CPANEL.md](CPANEL.md). Upload the zip to public_html and open the site; a one-time setup page connects MySQL.
+
 # FDGLM — Fran Don Global Links Motors Ltd
 
 Car dealership website with inventory, search and filters, car galleries, inspection booking, sell/swap requests, saved cars, and an admin panel.

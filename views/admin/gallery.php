@@ -1,20 +1,18 @@
 <?php
 $carOpts = fn($sel = null) => '<option value="">Not linked to a car</option>' . implode('', array_map(fn($c) => '<option value="' . (int)$c['id'] . '"' . ((int)$sel === (int)$c['id'] ? ' selected' : '') . '>' . e($c['title']) . '</option>', $cars));
-$storageOn = s3_configured();
+$toBytes = function (string $v): int { $n = (float)$v; $u = strtolower(substr(trim($v), -1)); return (int)($n * (['g' => 1073741824, 'm' => 1048576, 'k' => 1024][$u] ?? 1)); };
+$maxUpload = min($toBytes((string)ini_get('upload_max_filesize')), $toBytes((string)ini_get('post_max_size'))) ?: 200 * 1048576;
 ?>
 <div class="a-head">
   <h1>Gallery</h1>
   <div class="nowrap"><a href="/gallery" target="_blank" class="btn btn-outline">View gallery page</a> <a href="/admin/storage-check" class="btn btn-outline">Storage check</a></div>
 </div>
 
-<?php if (!$storageOn): ?>
-  <div class="alert alert-err">Media storage isn't connected yet, so videos can't be uploaded. Add the S3_* settings on the server (see the README), then press Storage check.</div>
-<?php endif; ?>
 
 <div class="a-cols">
   <div class="panel">
     <h2>Upload photos and videos</h2>
-    <p class="muted">Select several files at once. Photos: JPG, PNG or WebP up to 15 MB. Videos: MP4, MOV or WebM up to 200 MB. For iPhone videos, set Camera › Formats to "Most Compatible" so they play in every browser.</p>
+    <p class="muted">Select several files at once. Photos: JPG, PNG or WebP up to 15 MB. Videos: MP4, MOV or WebM up to <?= e(round(min($maxUpload, GALLERY_MAX_VIDEO) / 1048576)) ?> MB. For iPhone videos, set Camera › Formats to "Most Compatible" so they play in every browser.</p>
     <form class="form" id="upload-form" onsubmit="return false">
       <?= csrf_field() ?>
       <label class="dropzone" id="dropzone">
@@ -82,7 +80,25 @@ $storageOn = s3_configured();
   const input = document.getElementById('files'), list = document.getElementById('upload-list'), start = document.getElementById('u-start');
   const dz = document.getElementById('dropzone');
   const csrf = document.querySelector('#upload-form input[name=_csrf]').value;
+  const MAX = <?= (int)min($maxUpload, GALLERY_MAX_VIDEO) ?>;
   let queue = [];
+  // Grab a still frame and the length of a video in the browser, so the server doesn't need ffmpeg.
+  const probe = file => new Promise(res => {
+    const v = document.createElement('video'), url = URL.createObjectURL(file);
+    let done = false; const fin = r => { if (done) return; done = true; URL.revokeObjectURL(url); res(r); };
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(1.5, (v.duration || 1) / 3); });
+    v.addEventListener('seeked', () => {
+      const w = v.videoWidth, h = v.videoHeight, meta = { duration: v.duration, width: w, height: h };
+      if (!w) return fin(meta);
+      const c = document.createElement('canvas'), s = Math.min(1, 1280 / w);
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob(b => fin({ ...meta, poster: b }), 'image/jpeg', 0.82);
+    });
+    v.addEventListener('error', () => fin({}));
+    setTimeout(() => fin({}), 15000);
+  });
   const fmt = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
   const render = () => {
     list.innerHTML = '';
@@ -101,9 +117,17 @@ $storageOn = s3_configured();
   ['dragover', 'dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
   dz.addEventListener('drop', e => add(e.dataTransfer.files));
-  const send = q => new Promise(res => {
+  const send = q => new Promise(async res => {
+    if (q.file.size > MAX) { q.state = 'fail'; q.status = 'Too large for this server (max ' + fmt(MAX) + ').'; render(); return res(); }
     const fd = new FormData();
     fd.append('_csrf', csrf); fd.append('file', q.file);
+    if (q.file.type.startsWith('video/')) {
+      q.status = 'Preparing…'; render();
+      const m = await probe(q.file);
+      if (m.poster) fd.append('poster', m.poster, 'poster.jpg');
+      if (m.duration) fd.append('duration', m.duration);
+      if (m.width) { fd.append('width', m.width); fd.append('height', m.height); }
+    }
     fd.append('title', document.getElementById('u-title').value);
     fd.append('caption', document.getElementById('u-caption').value);
     fd.append('car_id', document.getElementById('u-car').value);

@@ -2,3 +2,5 @@
 /public/uploads/seed/
 .DS_Store
 .env
+/config.php
+/public/uploads/gallery/

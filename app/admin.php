@@ -72,14 +72,8 @@ switch (true) {
                     if ($files['error'][$i] !== 0 || !is_uploaded_file($tmp)) { $errors++; continue; }
                     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
                     if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || filesize($tmp) > 8 * 1024 * 1024) { $errors++; continue; }
-                    if (s3_configured()) {
-                        try { [$url] = gallery_store_image($tmp, $mime, 1800); db_insert('car_images', ['car_id' => $id, 'src' => $url, 'sort' => ++$sort]); }
-                        catch (Throwable $e) { $errors++; continue; }
-                    } else {
-                        [$bin, $mime] = shrink_image($tmp, $mime);
-                        $mid = media_store($mime, $bin);
-                        db_insert('car_images', ['car_id' => $id, 'media_id' => $mid, 'sort' => ++$sort]);
-                    }
+                    try { [$url] = gallery_store_image($tmp, $mime, 1800); db_insert('car_images', ['car_id' => $id, 'src' => $url, 'sort' => ++$sort]); }
+                    catch (Throwable $e) { $errors++; continue; }
                     $added++;
                 }
             }
@@ -136,7 +130,8 @@ switch (true) {
     case $sub === '/gallery/upload' && $method === 'POST':
         header('Content-Type: application/json');
         @set_time_limit(900);
-        $meta = ['title' => post('title'), 'caption' => post('caption'), 'car_id' => post('car_id'), 'featured' => post('featured')];
+        $meta = ['title' => post('title'), 'caption' => post('caption'), 'car_id' => post('car_id'), 'featured' => post('featured'),
+            'poster' => $_FILES['poster'] ?? null, 'duration' => post('duration'), 'width' => post('width'), 'height' => post('height')];
         try {
             if (empty($_FILES['file'])) throw new RuntimeException('No file received. It may be larger than the 200 MB limit.');
             $id = gallery_add_upload($_FILES['file'], $meta);
@@ -167,7 +162,7 @@ switch (true) {
         redirect('/admin/gallery#g' . $gid);
 
     case $sub === '/storage-check':
-        [$ok, $msg] = s3_selftest();
+        [$ok, $msg] = store_selftest();
         flash(($ok ? 'Storage check passed. ' : 'Storage check failed. ') . $msg, $ok ? 'ok' : 'err');
         redirect('/admin/gallery');
 

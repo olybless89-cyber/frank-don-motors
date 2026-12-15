@@ -1,0 +1,16 @@
+# cPanel: the site files live in public_html, but only the public/ folder is served.
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(config\.php|\.env|composer\.(json|lock)|README\.md|Dockerfile|render\.yaml)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+# Force HTTPS (cPanel AutoSSL); remove these two lines if the domain has no SSL yet.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
