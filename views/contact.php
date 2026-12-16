@@ -45,7 +45,7 @@
         <div class="info"><span><?= icon('pin', 21) ?></span><div><h4>Showroom</h4><p><?= e(setting('address')) ?></p></div></div>
         <div class="info"><span><?= icon('clock', 21) ?></span><div><h4>Opening hours</h4><p><?= e(setting('hours_weekday')) ?><br><?= e(setting('hours_saturday')) ?><br><?= e(setting('hours_sunday')) ?></p></div></div>
       </div>
-      <iframe class="map" title="Map to the FDGLM showroom" loading="lazy" src="https://www.google.com/maps?q=<?= urlencode(setting('address')) ?>&output=embed"></iframe>
+      <iframe class="map" title="Map to the FDGLM showroom" loading="lazy" src="<?= e(map_embed_url()) ?>"></iframe>
     </div>
   </div>
 </section>

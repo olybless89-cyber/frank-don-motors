@@ -112,3 +112,9 @@ function social_icon(string $k, int $s = 18): string {
     ][$k] ?? '';
     return '<svg width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $p . '</svg>';
 }
+
+
+/** What Google Maps should look up for the showroom: the exact place name or coordinates if set, otherwise the address. */
+function map_query(): string { return setting('map_query') !== '' ? setting('map_query') : setting('address'); }
+function map_embed_url(): string { return 'https://www.google.com/maps?q=' . urlencode(map_query()) . '&z=15&output=embed'; }
+function map_directions_url(): string { return 'https://www.google.com/maps/dir/?api=1&destination=' . urlencode(map_query()); }

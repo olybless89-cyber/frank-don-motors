@@ -171,7 +171,7 @@ switch (true) {
         break;
 
     case $sub === '/settings':
-        $keys = ['phone', 'phone2', 'whatsapp', 'email', 'email2', 'address', 'showroom', 'hours_weekday', 'hours_saturday', 'hours_sunday', 'instagram', 'facebook', 'twitter', 'tiktok'];
+        $keys = ['phone', 'phone2', 'whatsapp', 'email', 'email2', 'address', 'map_query', 'showroom', 'hours_weekday', 'hours_saturday', 'hours_sunday', 'instagram', 'facebook', 'twitter', 'tiktok'];
         if ($method === 'POST') {
             foreach ($keys as $k) {
                 db_exec('DELETE FROM settings WHERE skey = ?', [$k]);

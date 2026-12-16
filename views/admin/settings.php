@@ -1,5 +1,5 @@
 <?php $labels = ['phone' => 'Main phone', 'phone2' => 'Second phone', 'whatsapp' => 'WhatsApp number (international, e.g. 2348012345678)', 'email' => 'Main email', 'email2' => 'Sales email',
-  'address' => 'Address', 'showroom' => 'Showroom label (shown on car pages)', 'hours_weekday' => 'Hours — weekdays', 'hours_saturday' => 'Hours — Saturday', 'hours_sunday' => 'Hours — Sunday',
+  'address' => 'Address', 'map_query' => 'Map location (Google Maps place name or coordinates, e.g. 6.4433, 3.4724; blank uses the address)', 'showroom' => 'Showroom label (shown on car pages)', 'hours_weekday' => 'Hours — weekdays', 'hours_saturday' => 'Hours — Saturday', 'hours_sunday' => 'Hours — Sunday',
   'instagram' => 'Instagram URL', 'facebook' => 'Facebook URL', 'twitter' => 'X / Twitter URL', 'tiktok' => 'TikTok URL']; ?>
 <div class="a-head"><h1>Settings</h1></div>
 <form method="post" class="form a-form">
