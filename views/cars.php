@@ -1,5 +1,5 @@
 <?php
-$title = 'Cars for sale in Lagos | Fran Don Global Links Motors Ltd';
+$title = 'Cars for sale in Abuja | Fran Don Global Links Motors Ltd';
 $pages = max(1, (int)ceil($total / $per));
 $qs = fn(array $over) => '/cars?' . http_build_query(array_filter(array_merge($f, $over), fn($v) => $v !== '' && $v !== null));
 $labels = ['q' => fn($v) => "“$v”", 'category' => fn($v) => CATEGORIES[$v] ?? $v, 'brand' => fn($v) => $v, 'condition' => fn($v) => $v,
@@ -10,7 +10,7 @@ $heading = !empty($f['category']) ? (CATEGORIES[$f['category']] ?? 'Cars') . ' f
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>/<span>Cars</span></nav>
     <h1><?= e($heading) ?></h1>
-    <p>Every car listed here is at our Lekki showroom, inspected and ready to view. Ask us about delivery to your state.</p>
+    <p>Every car listed here is at our Abuja showroom, inspected and ready to view. Ask us about delivery to your state.</p>
   </div>
 </section>
 <section class="section tight">

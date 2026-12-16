@@ -130,7 +130,7 @@ function og_default(): never {
     $y = 300;
     foreach (['Trusted cars.', 'Honest deals.', 'Across Nigeria.'] as $line) { og_text($im, $line, 56, 'archivo-wide-900', '#FFFFFF', 70, $y); $y += 74; }
     imagefilledrectangle($im, 72, 532, 132, 537, og_col($im, '#F2A900'));
-    og_text($im, 'Foreign-used and brand new cars in Lekki, Lagos', 21, 'archivo-600', '#FFFFFF', 72, 575);
+    og_text($im, 'Foreign-used and brand new cars in Garki, Abuja', 21, 'archivo-600', '#FFFFFF', 72, 575);
     og_output($im, $cache);
 }
 

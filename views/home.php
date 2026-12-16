@@ -7,7 +7,7 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
 <section class="hero">
   <div class="hero-bg" style="background-image:url('<?= e($hero) ?>')" role="img" aria-label="FDGLM showroom"></div>
   <div class="wrap hero-in">
-    <div class="hero-kicker"><i></i><?= (int)$stockCount ?> cars ready to drive away in Lekki</div>
+    <div class="hero-kicker"><i></i><?= (int)$stockCount ?> cars ready to drive away in Abuja</div>
     <h1><span><em>Trusted cars.</em></span><span><em>Honest deals.</em></span><span><em>Across Nigeria.</em></span></h1>
     <div class="hero-row">
       <p class="lead">Foreign-used and brand new vehicles, inspected before they are listed and sold with clear paperwork. Come see them at our showroom or have one delivered to your state.</p>
@@ -37,7 +37,7 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
 <section class="section">
   <div class="wrap">
     <div class="head">
-      <div><h2>In the showroom now</h2><p>Every car here is on our floor in Lekki. Tap one for photos, full specs and to book a viewing.</p></div>
+      <div><h2>In the showroom now</h2><p>Every car here is on our floor in Abuja. Tap one for photos, full specs and to book a viewing.</p></div>
       <a href="/cars" class="btn btn-outline">See all <?= (int)$stockCount ?> cars</a>
     </div>
     <div class="showcase">
@@ -49,7 +49,7 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
 <section class="section body-section" aria-roledescription="carousel" aria-label="Shop by body type">
   <div class="wrap">
     <div class="head">
-      <div><h2>Shop by body type</h2><p>From everyday sedans to full-size luxury, every body type is in stock and ready to view in Lekki.</p></div>
+      <div><h2>Shop by body type</h2><p>From everyday sedans to full-size luxury, every body type is in stock and ready to view in Abuja.</p></div>
       <div class="slider-nav">
         <button class="slider-btn" data-slide-prev aria-label="Previous body type"><?= icon('left', 22) ?></button>
         <button class="slider-btn" data-slide-next aria-label="Next body type"><?= icon('right', 22) ?></button>
@@ -107,7 +107,7 @@ $typeCopy = ['Sedan' => 'Refined everyday comfort', 'SUV' => 'Space, comfort and
     <ul class="promises">
       <li><span class="ic-wrap"><?= icon('shield', 22) ?></span><div><h3>Inspected before listing</h3><p>Engine, gearbox, body and documents are checked before a car goes on sale.</p></div></li>
       <li><span class="ic-wrap"><?= icon('award', 22) ?></span><div><h3>Clean Tokunbo and brand new stock</h3><p>We source quality foreign-used and new vehicles, most with full customs duty paid.</p></div></li>
-      <li><span class="ic-wrap"><?= icon('truck', 22) ?></span><div><h3>Delivered to your state</h3><p>Pick up from Lekki or have your car delivered safely to any part of Nigeria.</p></div></li>
+      <li><span class="ic-wrap"><?= icon('truck', 22) ?></span><div><h3>Delivered to your state</h3><p>Pick up from our Abuja showroom or have your car delivered safely to any part of Nigeria.</p></div></li>
       <li><span class="ic-wrap"><?= icon('headset', 22) ?></span><div><h3>Support after the sale</h3><p>Questions about papers, servicing or your next upgrade? Call or WhatsApp us any time.</p></div></li>
     </ul>
   </div>

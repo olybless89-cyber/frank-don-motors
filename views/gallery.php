@@ -1,6 +1,6 @@
 <?php
 $title = 'Gallery: photos and videos | Fran Don Global Links Motors Ltd';
-$desc = 'Photos and video walkarounds of the cars at the Fran Don Global Links Motors Ltd showroom in Lekki, Lagos.';
+$desc = 'Photos and video walkarounds of the cars at the Fran Don Global Links Motors Ltd showroom in Garki, Abuja.';
 $tabs = ['' => 'All', 'photo' => 'Photos', 'video' => 'Videos'];
 $json = array_map('gallery_item_json', $items);
 ?>

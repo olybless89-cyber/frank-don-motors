@@ -1,6 +1,6 @@
 <?php
-$title = $title ?? 'Fran Don Global Links Motors Ltd | Foreign-used and brand new cars in Lagos';
-$desc = $desc ?? "Fran Don Global Links Motors Ltd (FDGLM) sells inspected foreign-used (Tokunbo) and brand new Toyota, Lexus, Mercedes-Benz, Land Rover and Ford vehicles from our Lekki showroom, with delivery across Nigeria.";
+$title = $title ?? 'Fran Don Global Links Motors Ltd | Foreign-used and brand new cars in Abuja';
+$desc = $desc ?? "Fran Don Global Links Motors Ltd (FDGLM) sells inspected foreign-used (Tokunbo) and brand new Toyota, Lexus, Mercedes-Benz, Land Rover and Ford vehicles from our Abuja showroom, with delivery across Nigeria.";
 $ogImage = base_url() . '/assets/img/og-fdglm.jpg?v=2';
 $ogAlt = 'Fran Don Global Links Motors Ltd (FDGLM) logo';
 $cur = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') ?: '/';
@@ -10,7 +10,8 @@ $flash = flash();
 $bodyClass = trim(($isHome ? 'is-home ' : '') . ($bodyClass ?? ''));
 $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => 'Fran Don Global Links Motors Ltd', 'alternateName' => 'FDGLM',
   'url' => base_url(), 'telephone' => setting('phone'), 'email' => setting('email'), 'image' => base_url() . '/assets/img/og-fdglm.png', 'logo' => base_url() . '/assets/img/og-fdglm.png',
-  'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Lagos', 'addressCountry' => 'NG'],
+  'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Abuja', 'addressRegion' => 'FCT', 'addressCountry' => 'NG'],
+  'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 9.0329695, 'longitude' => 7.4919634], 'hasMap' => map_directions_url(),
   'openingHours' => ['Mo-Fr 08:00-18:00', 'Sa 09:00-17:00'], 'sameAs' => array_values(array_column(social_links(), 'url'))];
 ?><!doctype html>
 <html lang="en-NG">
@@ -92,7 +93,7 @@ $org = ['@context' => 'https://schema.org', '@type' => 'AutoDealer', 'name' => '
   <div class="wrap footer-top">
     <div>
       <a href="/" class="logo"><img class="logo-img footer-logo" src="/assets/img/fdglm-logo-full.png?v=6" alt="Fran Don Global Links Motors Ltd" width="150" height="127" loading="lazy"></a>
-      <p>Inspected foreign-used and brand new vehicles, sold with clear paperwork from our Lekki showroom and delivered anywhere in Nigeria.</p>
+      <p>Inspected foreign-used and brand new vehicles, sold with clear paperwork from our Abuja showroom and delivered anywhere in Nigeria.</p>
       <div class="socials">
         <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?>WhatsApp</a>
         <?php foreach (social_links() as $k => $sl): ?>
